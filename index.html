@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; base-uri 'self'; form-action 'self';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>NSE Wealth & Trade Studio 2026 — By Himanshu Joshi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-pure: #000000;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --blue: #38bdf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --violet: #a78bfa;
+      --pill: 999px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #000; color: var(--text-primary); min-height: 100vh; overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Pure Black Ambient */
+    .ambient-bg { position: fixed; inset: 0; z-index: -1; background: #000; transition: background 0.4s ease; }
+    body.theme-invest .ambient-bg {
+      background: radial-gradient(circle at 14% 8%, rgba(56,189,248,0.14) 0%, #000 50%),
+                  radial-gradient(circle at 86% 88%, rgba(52,211,153,0.12) 0%, #000 55%);
+    }
+    body.theme-trade .ambient-bg {
+      background: radial-gradient(circle at 15% 10%, rgba(0,120,215,0.18) 0%, #000 45%),
+                  radial-gradient(circle at 85% 85%, rgba(216,59,1,0.14) 0%, #000 55%);
+    }
+    body.theme-indices .ambient-bg {
+      background: radial-gradient(circle at 20% 15%, rgba(139,92,246,0.2) 0%, #000 50%),
+                  radial-gradient(circle at 80% 80%, rgba(6,182,212,0.16) 0%, #000 55%);
+    }
+
+    .container { max-width: 1380px; margin: 0 auto; padding: 16px 20px 80px; }
+
+    /* Unique 3D Holographic Animated Command Header */
+    .top-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 14px 22px; margin-bottom: 22px; position: sticky; top: 10px; z-index: 60;
+      background: linear-gradient(135deg, rgba(14, 18, 28, 0.85) 0%, rgba(4, 6, 12, 0.92) 100%);
+      backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid rgba(255,255,255,0.18); border-radius: 24px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.92), 0 0 40px rgba(56,189,248,0.08);
+      transform-style: preserve-3d;
+      overflow: hidden;
+    }
+    .top-bar::before {
+      content: ""; position: absolute; top: 0; left: -60%; width: 50%; height: 2px;
+      background: linear-gradient(90deg, transparent, #38bdf8, #a78bfa, #34d399, transparent);
+      animation: headerSweep 4.5s linear infinite;
+    }
+    @keyframes headerSweep { 0% { left: -60%; } 100% { left: 120%; } }
+
+    .brand { display: flex; align-items: center; gap: 14px; perspective: 600px; }
+    .cube-scene { width: 38px; height: 38px; perspective: 400px; }
+    .cube-3d {
+      width: 100%; height: 100%; position: relative; transform-style: preserve-3d;
+      animation: spinCube 9s linear infinite;
+    }
+    @keyframes spinCube {
+      0% { transform: rotateX(-18deg) rotateY(0deg); }
+      100% { transform: rotateX(-18deg) rotateY(360deg); }
+    }
+    .cube-face {
+      position: absolute; width: 38px; height: 38px;
+      background: linear-gradient(135deg, rgba(56,189,248,0.32), rgba(139,92,246,0.32));
+      border: 1px solid rgba(56,189,248,0.75);
+      display: grid; place-items: center; font-weight: 800; font-size: 16px; color: #fff;
+      box-shadow: inset 0 0 12px rgba(56,189,248,0.25);
+    }
+    .cf-front  { transform: rotateY(0deg) translateZ(19px); }
+    .cf-back   { transform: rotateY(180deg) translateZ(19px); }
+    .cf-right  { transform: rotateY(90deg) translateZ(19px); }
+    .cf-left   { transform: rotateY(-90deg) translateZ(19px); }
+    .cf-top    { transform: rotateX(90deg) translateZ(19px); }
+    .cf-bottom { transform: rotateX(-90deg) translateZ(19px); }
+
+    .brand h1 {
+      font-size: 17px; font-weight: 800; letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ffffff 0%, #38bdf8 55%, #a78bfa 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .brand p { font-size: 11px; color: var(--text-secondary); }
+
+    .controls-cluster { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .segmented {
+      display: inline-flex; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--pill); padding: 3px; gap: 2px;
+    }
+    .seg-btn {
+      border: none; background: transparent; color: var(--text-secondary);
+      padding: 6px 13px; border-radius: var(--pill); font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .seg-btn.active { background: rgba(255,255,255,0.18); color: #fff; }
+    .seg-btn.trade-active { background: #0078d7; color: #fff; }
+    .seg-btn.idx-active { background: linear-gradient(90deg, #7c3aed, #06b6d4); color: #fff; }
+
+    /* ================= 1. WEALTH STUDIO GLASS GRID (INVEST) ================= */
+    .ios-bento {
+      background: linear-gradient(155deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);
+      backdrop-filter: blur(28px) saturate(170%); -webkit-backdrop-filter: blur(28px) saturate(170%);
+      border: 1px solid rgba(255,255,255,0.16); border-radius: 28px;
+      box-shadow: 0 24px 60px -15px rgba(0,0,0,0.9), inset 0 1px 0 rgba(255,255,255,0.22);
+      transition: transform 0.25s cubic-bezier(0.22,1,0.36,1), border-color 0.25s ease;
+    }
+    .ios-bento:hover { border-color: rgba(255,255,255,0.32); transform: translateY(-3px); }
+    .bento-hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; margin-bottom: 22px; }
+    @media (max-width: 960px) { .bento-hero { grid-template-columns: 1fr; } }
+
+    .bento-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
+    .portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 1024px) { .portfolio-grid { grid-template-columns: 1fr; } }
+
+    /* ================= 2. LIVE FLIPPING TILES (TRADE) ================= */
+    .metro-header {
+      background: #0b0f17; border-left: 6px solid #0078d7; padding: 20px; margin-bottom: 18px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .metro-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-auto-rows: 235px;
+      gap: 10px;
+    }
+    .metro-tile-wrap {
+      perspective: 1100px;
+      cursor: pointer;
+    }
+    .metro-tile-wrap.wide { grid-column: span 2; }
+    @media (max-width: 720px) { .metro-tile-wrap.wide { grid-column: span 1; } }
+
+    .metro-tile-inner {
+      position: relative; width: 100%; height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.2, 0.85, 0.3, 1.05);
+    }
+    .metro-tile-wrap:hover .metro-tile-inner,
+    .metro-tile-wrap.flipped .metro-tile-inner {
+      transform: rotateX(180deg);
+    }
+    .metro-face {
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between;
+      border-radius: 3px; border: 1px solid rgba(255,255,255,0.16);
+    }
+    .metro-front.m-long { background: linear-gradient(135deg, #064e3b 0%, #022c22 100%); border-top: 4px solid #34d399; }
+    .metro-front.m-short { background: linear-gradient(135deg, #7f1d1d 0%, #450a0a 100%); border-top: 4px solid #fb7185; }
+    .metro-back {
+      transform: rotateX(180deg);
+      background: linear-gradient(135deg, #0c192c 0%, #050811 100%);
+      border-top: 4px solid #38bdf8;
+    }
+    .metro-kpi-strip { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; background: rgba(0,0,0,0.35); padding: 8px; }
+    .metro-kpi-strip span { font-size: 9.5px; color: #cbd5e1; display: block; text-transform: uppercase; }
+    .metro-kpi-strip strong { font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+
+    /* ================= 3. 3D FLOATING MONOLITHS (INDICES) ================= */
+    .float-stage {
+      perspective: 1400px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+      gap: 24px;
+      padding: 10px 4px;
+    }
+    @media (max-width: 520px) { .float-stage { grid-template-columns: 1fr; } }
+
+    @keyframes floatArchA { 0%,100% { transform: translate3d(0,0,0) rotateX(1.5deg) rotateY(-1.5deg); } 50% { transform: translate3d(0,-10px,18px) rotateX(-1deg) rotateY(1.5deg); } }
+    @keyframes floatArchB { 0%,100% { transform: translate3d(0,-6px,10px) rotateX(-1.5deg) rotateY(1.5deg); } 50% { transform: translate3d(0,6px,0) rotateX(1.5deg) rotateY(-1deg); } }
+    @keyframes floatArchC { 0%,100% { transform: translate3d(0,4px,12px) rotateX(1deg) rotateY(1.2deg); } 50% { transform: translate3d(0,-8px,22px) rotateX(-1.2deg) rotateY(-1.2deg); } }
+
+    .arch-card {
+      padding: 20px; border-radius: 22px; cursor: pointer;
+      background: linear-gradient(155deg, rgba(88, 28, 135, 0.25) 0%, rgba(10, 14, 24, 0.92) 100%);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      box-shadow: 0 28px 65px -15px rgba(109, 40, 217, 0.35), inset 0 1px 0 rgba(255,255,255,0.22);
+      transform-style: preserve-3d;
+      display: flex; flex-direction: column; gap: 11px;
+    }
+    .arch-card.f-a { animation: floatArchA 7s ease-in-out infinite; }
+    .arch-card.f-b { animation: floatArchB 8.2s ease-in-out infinite; }
+    .arch-card.f-c { animation: floatArchC 6.5s ease-in-out infinite; }
+    .arch-card:hover { animation-play-state: paused; transform: translate3d(0,-8px,28px) scale(1.015) !important; border-color: #38bdf8; }
+
+    .dual-pos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .pos-box { padding: 9px 10px; border-radius: 12px; font-size: 11.5px; line-height: 1.5; }
+    .pos-bull { background: rgba(16,185,129,0.1); border: 1px solid rgba(52,211,153,0.35); }
+    .pos-bear { background: rgba(244,63,94,0.1); border: 1px solid rgba(251,113,133,0.35); }
+
+    /* Shared UI Elements */
+    .badge-live {
+      display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: var(--pill);
+      background: rgba(52,211,153,0.12); border: 1px solid rgba(52,211,153,0.32); color: var(--green);
+      font-size: 11px; font-weight: 600; margin-bottom: 10px;
+    }
+    .hero-title { font-size: clamp(21px, 2.5vw, 29px); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 7px; }
+    .hero-sub { color: var(--text-secondary); font-size: 13px; line-height: 1.5; margin-bottom: 14px; }
+    .budget-box { background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 13px 15px; }
+    .budget-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 8px; }
+    .budget-input-wrap {
+      display: flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.16); border-radius: 10px; padding: 4px 10px;
+    }
+    .budget-input-wrap span { color: var(--blue); font-weight: 700; }
+    .budget-input { background: transparent; border: none; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 700; width: 100px; outline: none; }
+    input[type="range"] { width: 100%; accent-color: var(--blue); cursor: pointer; }
+    .quick-amounts { display: flex; gap: 7px; margin-top: 8px; flex-wrap: wrap; align-items: center; }
+    .chip-btn {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: var(--text-secondary);
+      padding: 4px 11px; border-radius: var(--pill); font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+    .chip-btn.active, .chip-btn:hover { background: rgba(56,189,248,0.22); border-color: var(--blue); color: #fff; }
+
+    .kpi-row { display: grid; grid-template-columns: repeat(2,1fr); gap: 8px; margin: 8px 0; }
+    .kpi-mini { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 9px 11px; }
+    .kpi-label { font-size: 10px; color: var(--text-secondary); text-transform: uppercase; }
+    .kpi-val { font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 700; margin-top: 2px; }
+    .text-green { color: var(--green); } .text-blue { color: var(--blue); } .text-amber { color: var(--amber); } .text-rose { color: var(--rose); } .text-violet { color: var(--violet); }
+
+    .section-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px; margin: 24px 0 12px; }
+    .section-head h2 { font-size: 20px; font-weight: 800; }
+    .section-head p { font-size: 12.5px; color: var(--text-secondary); }
+
+    .verdict-tag { font-size: 10px; font-weight: 700; padding: 4px 9px; border-radius: var(--pill); white-space: nowrap; }
+    .v-buy { background: rgba(52,211,153,0.16); color: var(--green); border: 1px solid rgba(52,211,153,0.35); }
+    .v-tactical { background: rgba(56,189,248,0.16); color: var(--blue); border: 1px solid rgba(56,189,248,0.35); }
+    .v-wait { background: rgba(251,191,36,0.16); color: var(--amber); border: 1px solid rgba(251,191,36,0.35); }
+    .v-avoid { background: rgba(251,113,133,0.16); color: var(--rose); border: 1px solid rgba(251,113,133,0.35); }
+
+    .prob-bar-wrap { height: 8px; border-radius: var(--pill); background: rgba(251,113,133,0.32); overflow: hidden; }
+    .prob-bar-win { background: linear-gradient(90deg, #10b981, #34d399); height: 100%; }
+    .alloc-item { display: flex; justify-content: space-between; font-size: 12px; padding: 5px 9px; background: rgba(255,255,255,0.035); border-radius: 9px; margin-top: 4px; }
+    .kid-explain { font-size: 12px; color: #cbd5e1; background: rgba(255,255,255,0.035); border-left: 3px solid var(--blue); padding: 7px 9px; border-radius: 0 9px 9px 0; line-height: 1.45; }
+    .spark-wrap { background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 7px 9px; }
+    .deep-metrics { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; }
+    .dm-box { background: rgba(255,255,255,0.035); padding: 6px; border-radius: 8px; text-align: center; font-size: 11px; }
+    .dm-box span { display: block; color: var(--text-muted); font-size: 9.5px; }
+
+    .card-btn-row { display: flex; gap: 8px; margin-top: auto; }
+    .card-footer-btn {
+      flex: 1; padding: 8px 10px; border-radius: 11px; border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.06); color: #fff; font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+    .card-footer-btn:hover { background: rgba(56,189,248,0.22); border-color: var(--blue); }
+    .pdf-mini-btn {
+      padding: 8px 12px; border-radius: 11px; border: 1px solid rgba(52,211,153,0.4);
+      background: rgba(52,211,153,0.14); color: var(--green); font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .search-box { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.14); border-radius: var(--pill); padding: 7px 15px; color: #fff; font-size: 12.5px; width: 240px; outline: none; }
+
+    /* Modal */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.86); backdrop-filter: blur(14px); z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%; max-width: 960px; max-height: 92vh; overflow-y: auto; padding: 24px; position: relative;
+      background: linear-gradient(165deg, rgba(16,20,32,0.97) 0%, rgba(0,0,0,0.99) 100%);
+      border: 1px solid rgba(255,255,255,0.22); border-radius: 26px;
+    }
+    .modal-actions { position: absolute; top: 18px; right: 18px; display: flex; gap: 8px; }
+    .modal-btn { height: 34px; padding: 0 14px; border-radius: var(--pill); border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #fff; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .modal-btn.pdf-btn { border-color: rgba(52,211,153,0.45); background: rgba(52,211,153,0.16); color: var(--green); }
+    .chart-canvas-wrap { background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 13px; margin: 12px 0; }
+    .formula-box { font-family: 'JetBrains Mono', monospace; font-size: 12px; background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.25); border-radius: 12px; padding: 11px 13px; color: #e0f2fe; line-height: 1.6; margin-top: 10px; }
+    .news-box { background: rgba(251,191,36,0.07); border: 1px solid rgba(251,191,36,0.25); border-radius: 12px; padding: 11px 13px; font-size: 12.5px; color: #fef3c7; line-height: 1.5; margin-top: 10px; }
+
+    .sebi-banner {
+      margin-top: 34px; padding: 16px 20px; border-radius: 16px;
+      background: rgba(244,63,94,0.08); border: 1px solid rgba(251,113,133,0.3);
+      text-align: center; font-size: 12px; color: #fecdd3; line-height: 1.55;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body class="theme-invest">
+  <div class="ambient-bg"></div>
+
+  <div class="container">
+    <header class="top-bar">
+      <div class="brand">
+        <div class="cube-scene">
+          <div class="cube-3d">
+            <div class="cube-face cf-front">₹</div>
+            <div class="cube-face cf-back">₹</div>
+            <div class="cube-face cf-right">N</div>
+            <div class="cube-face cf-left">S</div>
+            <div class="cube-face cf-top">E</div>
+            <div class="cube-face cf-bottom">★</div>
+          </div>
+        </div>
+        <div>
+          <h1>NSE Wealth & Trade Studio</h1>
+          <p>Made by Himanshu Joshi • Real NSE & Global Data (Dec 18, 2026)</p>
+        </div>
+      </div>
+
+      <div class="controls-cluster">
+        <div class="segmented" id="modeToggle">
+          <button class="seg-btn active" data-mode="simple">Simple View</button>
+          <button class="seg-btn" data-mode="deep">Detailed View</button>
+        </div>
+
+        <div class="segmented" id="appModeToggle">
+          <button class="seg-btn active" data-app="invest">Invest (1–5Y)</button>
+          <button class="seg-btn" data-app="trade">Trade (Intraday)</button>
+          <button class="seg-btn" data-app="indices">Indices (Intraday)</button>
+        </div>
+
+        <div class="segmented" id="horizonToggle">
+          <button class="seg-btn" data-yr="1">1Y</button>
+          <button class="seg-btn" data-yr="2">2Y</button>
+          <button class="seg-btn active" data-yr="3">3Y</button>
+          <button class="seg-btn" data-yr="4">4Y</button>
+          <button class="seg-btn" data-yr="5">5Y</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= 1. INVEST SECTION ================= -->
+    <main id="investSection">
+      <section class="bento-hero">
+        <div class="ios-bento" style="padding:24px;">
+          <div class="badge-live">WEALTH STUDIO • 742-Day Real NSE Data</div>
+          <h2 class="hero-title">Invest <span id="heroAmtText" class="text-blue">₹10,000</span> Over <span id="heroYrText" class="text-green">3 Years</span></h2>
+          <p class="hero-sub">Clean modular glass cards. Pick <strong>1Y–5Y</strong>, switch <strong>Simple ↔ Detailed View</strong>, or click <strong>📄 PDF</strong> on any card to download a watermarked PDF report.</p>
+          <div class="budget-box">
+            <div class="budget-top">
+              <span style="font-size:12.5px; color:var(--text-secondary); font-weight:600;">Investment Budget</span>
+              <div class="budget-input-wrap"><span>₹</span><input type="number" id="budgetInput" class="budget-input" value="10000" min="1000" step="500" /></div>
+            </div>
+            <input type="range" id="budgetSlider" min="2000" max="100000" step="500" value="10000" />
+            <div class="quick-amounts">
+              <button class="chip-btn active" data-amt="10000">₹10,000</button>
+              <button class="chip-btn" data-amt="25000">₹25,000</button>
+              <button class="chip-btn" data-amt="50000">₹50,000</button>
+              <button class="chip-btn" data-amt="100000">₹1,00,000</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ios-bento" style="padding:22px; display:flex; flex-direction:column; justify-content:space-between; background:linear-gradient(145deg, rgba(16,185,129,0.14) 0%, rgba(0,0,0,0.85) 100%);">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:11px; font-weight:700; color:var(--green);">★ #1 RECOMMENDED PLAN</span>
+              <span class="verdict-tag v-buy" id="spotHorizonTag">3-Year Plan B</span>
+            </div>
+            <h3 style="font-size:19px; font-weight:800; margin-top:6px;">Balanced Growth Basket</h3>
+            <p style="font-size:12px; color:#cbd5e1; margin-top:3px;">Nifty 50, Midcap 100, Nasdaq 100 & Gold ETFs + ICICIBANK, BEL & 3% TARIL.</p>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi-mini"><div class="kpi-label">Profit Chance</div><div class="kpi-val text-green" id="spotWin">97.7%</div></div>
+            <div class="kpi-mini"><div class="kpi-label">Expected Profit</div><div class="kpi-val text-blue" id="spotProfit">+₹6,126</div></div>
+            <div class="kpi-mini"><div class="kpi-label">Median Value</div><div class="kpi-val" id="spotMedVal">₹15,631</div></div>
+            <div class="kpi-mini"><div class="kpi-label">Loss ≥20% Risk</div><div class="kpi-val text-green" id="spotRisk">0.1%</div></div>
+          </div>
+          <div style="font-size:11.5px; color:var(--text-secondary);">Gold vs Nifty 3Y correlation = <strong>0.141</strong>, slashing severe drawdown risk.</div>
+        </div>
+      </section>
+
+      <div class="section-head"><div><h2>3 Whole-Unit Portfolio Blueprints</h2><p>Correlated multi-asset simulations across 1–5 years.</p></div></div>
+      <section class="portfolio-grid" id="portfolioGrid"></section>
+
+      <div class="section-head"><div><h2>All NSE ETFs & Top Stock Opportunities</h2><p>Click any card for Deep Study, or <strong>📄 PDF</strong> for instant download.</p></div></div>
+      <div class="filter-bar">
+        <div class="segmented" id="catFilter">
+          <button class="seg-btn active" data-cat="ALL">All (15)</button>
+          <button class="seg-btn" data-cat="ETF">NSE ETFs (9)</button>
+          <button class="seg-btn" data-cat="STOCK">Top Stocks (6)</button>
+          <button class="seg-btn" data-cat="BUY">Top Picks Only</button>
+        </div>
+        <input type="text" id="searchBox" class="search-box" placeholder="Search symbol (e.g. TARIL, GOLDBEES)..." />
+      </div>
+      <section class="bento-grid" id="assetsGrid"></section>
+    </main>
+
+    <!-- ================= 2. TRADE SECTION ================= -->
+    <main id="tradeSection" class="hidden">
+      <div class="metro-header">
+        <div>
+          <div style="font-size:11px; font-weight:800; color:#38bdf8; letter-spacing:0.08em;">INTRADAY LIVE DESK • SAME-DAY INTRADAY ONLY</div>
+          <h2 style="font-size:24px; font-weight:800; margin-top:4px;">Top 10 Nifty 50 Intraday Flipping Tiles</h2>
+          <p style="font-size:12.5px; color:var(--text-secondary); margin-top:3px;">Hover or tap <strong>Flip All Tiles</strong> to see Front (Entry / SL / Win%) ↔ Back (Targets / ₹ Profit / Dec 2026 News). Click any tile for the Intraday Calculator & PDF.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <div class="budget-input-wrap"><span>₹</span><input type="number" id="tradeCapInput" class="budget-input" value="10000" min="1000" step="500" /></div>
+          <div class="segmented" id="levToggle">
+            <button class="seg-btn active" data-lev="1">1× Cash</button>
+            <button class="seg-btn" data-lev="5">5× MIS</button>
+          </div>
+          <button class="chip-btn" id="flipAllBtn" style="background:#0078d7; color:#fff; border-color:#38bdf8; padding:7px 14px;">🔄 Flip All Live Tiles</button>
+        </div>
+      </div>
+
+      <section class="metro-grid" id="tradeGrid"></section>
+    </main>
+
+    <!-- ================= 3. INDICES SECTION (INTRADAY) ================= -->
+    <main id="indicesSection" class="hidden">
+      <section class="bento-hero">
+        <div class="ios-bento" style="padding:22px; border-color:rgba(167,139,250,0.35); background:linear-gradient(145deg, rgba(88,28,135,0.22) 0%, #000 100%);">
+          <div class="badge-live" style="background:rgba(167,139,250,0.16); border-color:rgba(167,139,250,0.4); color:var(--violet);">MACRO COMMAND CENTER • INTRADAY ONLY</div>
+          <h2 class="hero-title">Indices Intraday — <span class="text-violet">Bull & Bear</span> Dual Setups</h2>
+          <p class="hero-sub">Every index floats in 3D space with <strong>both Bullish (LONG) & Bearish (SHORT)</strong> intraday calculations (Entry, SL, T1, T2, Win%, EV%) + live Points/₹ Calculator.</p>
+          <div class="budget-box">
+            <div class="budget-top">
+              <span style="font-size:12.5px; color:var(--text-secondary); font-weight:600;">Index Intraday Capital (for ₹ Calculation)</span>
+              <div class="budget-input-wrap"><span>₹</span><input type="number" id="idxCapInput" class="budget-input" value="10000" min="1000" step="500" /></div>
+            </div>
+            <div class="quick-amounts">
+              <button class="chip-btn idx-chip active" data-iamt="10000">₹10,000</button>
+              <button class="chip-btn idx-chip" data-iamt="25000">₹25,000</button>
+              <button class="chip-btn idx-chip" data-iamt="50000">₹50,000</button>
+              <button class="chip-btn idx-chip" data-iamt="100000">₹1,00,000</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ios-bento" style="padding:22px; border-color:rgba(56,189,248,0.3);">
+          <span style="font-size:11px; font-weight:700; color:var(--blue);">🌍 DEC 2026 INTRADAY MACRO & FOREIGN CUES</span>
+          <div class="news-box" style="margin-top:8px;">
+            • <strong>RBI Rate Shock:</strong> +50 bps hike to <strong>6.00%</strong>; Q2 FY27 GDP strong at <strong>7.9%</strong>.<br>
+            • <strong>FII Positioning:</strong> Net cash buyers mid-Dec while holding heavy short index futures hedges (India VIX: <strong>13.39</strong>).<br>
+            • <strong>Foreign Markets:</strong> US Fed ~4.0%; S&P 500 (7,219) & Nasdaq (24,491) guiding morning gap cues.
+          </div>
+        </div>
+      </section>
+
+      <div class="section-head"><div><h2>Floating 3D Index Monoliths (Bullish + Bearish Intraday Math)</h2><p>Click any floating 3D card for its full Intraday Calculator, 60-Day Chart & PDF Dossier.</p></div></div>
+      <section class="float-stage" id="indicesGrid"></section>
+    </main>
+
+    <!-- Mandatory SEBI Rule & Credit -->
+    <div class="sebi-banner">
+      <strong>SEBI DISCLAIMER:</strong> I am <strong>not</strong> a SEBI-registered investment advisor, research analyst, or portfolio manager. All data, simulations, backtests, and intraday levels on this website are strictly for <strong>educational and quantitative research purposes only</strong>. Please consult a SEBI-registered financial advisor before investing or trading.<br>
+      <span style="color:#94a3b8; font-size:11px;">Crafted by <strong>Himanshu Joshi</strong> • Real NSE & Global OHLCV Data up to Dec 18, 2026</span>
+    </div>
+  </div>
+
+  <!-- Unified Modal -->
+  <div class="modal-backdrop" id="deepModal">
+    <div class="modal-sheet">
+      <div class="modal-actions">
+        <button class="modal-btn pdf-btn" id="modalPdfBtn">📄 Download PDF</button>
+        <button class="modal-btn" id="closeModal">✕ Close</button>
+      </div>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="pdf_export.js"></script>
+  <script>
+    let SIM_DATA = null;
+    let tilesFlipped = false;
+
+    const INVEST_META = [
+      { sym:"NIFTYBEES", name:"Nippon India ETF Nifty 50 BeES", type:"ETF", sector:"Large-Cap Index", price:294.23, low52:253.44, high52:297.55, sma50:279.31, sma200:273.07, rsi:58.7, vol:12.3, maxDD:-15.2, pe:"20.9x", pb:"3.15x", roe:"~15.0%", de:"Index", verdict:"CORE BUY", vClass:"v-buy",
+        kidText:"Owns India's top 50 companies in one click. Lowest risk and steadier than single stocks.",
+        news:"Nifty 50 trading near 25,728 after RBI's +50 bps rate hike to 6.00% and strong 7.9% Q2 FY27 GDP. FIIs turned net cash buyers mid-Dec.",
+        deepNotes:"AUM ~₹75,000 Cr. Nifty 50 P/E at 20.9x is fairly valued vs historical medians. Cleanly above 50 & 200 DMA." },
+      { sym:"MOM100", name:"Motilal Oswal Nifty Midcap 100 ETF", type:"ETF", sector:"Mid-Cap Index", price:67.56, low52:56.77, high52:69.40, sma50:65.22, sma200:65.37, rsi:60.2, vol:17.1, maxDD:-20.9, pe:"28.0x", pb:"4.1x", roe:"~15.5%", de:"Index", verdict:"CORE BUY", vClass:"v-buy",
+        kidText:"Buys 100 fast-growing medium-sized Indian companies for just ₹68 per unit.",
+        news:"Domestic DII inflows continue supporting mid-cap earnings visibility despite RBI rate tightening.",
+        deepNotes:"Strong trend above 50/200 DMA with controlled 17.1% volatility." },
+      { sym:"MON100", name:"Motilal Oswal Nasdaq 100 ETF", type:"ETF", sector:"Global US Tech", price:292.02, low52:217.69, high52:344.70, sma50:301.09, sma200:304.08, rsi:41.4, vol:24.0, maxDD:-26.0, pe:"32.0x", pb:"7.5x", roe:"~28.0%", de:"Index", verdict:"STRONG BUY", vClass:"v-buy",
+        kidText:"Lets you own Apple, Microsoft, Nvidia & Google in ₹ on NSE — currently on sale below its average price!",
+        news:"Cooling US AI rally pulled Nasdaq ~15% off highs while US Fed rates stabilize near 4.0%, creating a pullback entry.",
+        deepNotes:"RSI 41.4 below 50/200 DMA. Low 0.347 correlation with Nifty 50 adds USD & global tech diversification." },
+      { sym:"GOLDBEES", name:"Nippon India ETF Gold BeES", type:"ETF", sector:"Physical Gold", price:102.39, low52:100.11, high52:146.53, sma50:111.01, sma200:120.79, rsi:37.3, vol:22.8, maxDD:-31.7, pe:"N/A", pb:"N/A", roe:"Commodity", de:"None", verdict:"STRONG HEDGE", vClass:"v-buy",
+        kidText:"Digital gold in ₹102 units. Protects your money when stock markets fall, and it's 30% cheaper than its peak!",
+        news:"Gold pulled back ~30% from 52W high ₹146.53 on global rate adjustments; central bank demand & rupee hedge remain supportive.",
+        deepNotes:"AUM ~₹54,000 Cr. RSI 37.3 near 52W low ₹100.11. Correlation with Nifty is only 0.141." },
+      { sym:"ICICIBANK", name:"ICICI Bank Limited", type:"STOCK", sector:"Private Banking", price:1636.30, low52:1205.90, high52:1685.10, sma50:1527.66, sma200:1389.80, rsi:54.1, vol:20.0, maxDD:-19.0, pe:"20.2x", pb:"3.0x", roe:"16.2%", de:"CAR ~16.6%", verdict:"STRONG BUY", vClass:"v-buy",
+        kidText:"One of India's strongest banks. Very steady growth with the highest 3-year win rate among all individual stocks.",
+        news:"Favored by institutional brokerages post-RBI 50 bps hike due to superior retail deposit franchise and 16.2% ROE.",
+        deepNotes:"Clean uptrend above 50 & 200 DMA. Best risk-adjusted banking compounder." },
+      { sym:"M&M", name:"Mahindra & Mahindra Ltd", type:"STOCK", sector:"Auto / SUV / EV", price:3462.00, low52:2751.20, high52:3802.40, sma50:3196.08, sma200:3173.80, rsi:57.5, vol:29.2, maxDD:-27.6, pe:"21.4x", pb:"4.4x", roe:"20.3%", de:"0.02", verdict:"BUY (GARP)", vClass:"v-buy",
+        kidText:"Makes India's top SUVs & tractors with almost zero debt. Note: 1 share costs ₹3,462.",
+        news:"Strong SUV & tractor demand heading into 2027; trading cleanly above 50 & 200 DMA.",
+        deepNotes:"Growth at a Reasonable Price (21.4x P/E for 20.3% ROE and 0.02 D/E)." },
+      { sym:"BEL", name:"Bharat Electronics Ltd", type:"STOCK", sector:"Defence Electronics", price:419.20, low52:362.00, high52:468.45, sma50:395.43, sma200:411.92, rsi:57.4, vol:32.1, maxDD:-27.1, pe:"47.9x", pb:"11.7x", roe:"27.5%", de:"0.00", verdict:"BUY", vClass:"v-tactical",
+        kidText:"Builds radar & defence tech for India's armed forces with ZERO debt. Great long-term compounding.",
+        news:"Supported by India's indigenous defence manufacturing push and multi-year order backlog.",
+        deepNotes:"Zero debt, 27.5% ROE, huge order visibility. Size at ~12%–17% inside a portfolio." },
+      { sym:"JUNIORBEES", name:"Nippon India ETF Nifty Next 50", type:"ETF", sector:"Next-50 Bluechips", price:790.74, low52:651.90, high52:809.00, sma50:769.20, sma200:762.99, rsi:54.1, vol:17.0, maxDD:-25.9, pe:"24.5x", pb:"3.8x", roe:"~14.5%", de:"Index", verdict:"BUY", vClass:"v-buy",
+        kidText:"Owns companies ranked #51 to #100 in India — the future Nifty 50 giants.",
+        news:"Nifty Next 50 remains a high-beta domestic growth proxy; reacting moderately to RBI rate tightening.",
+        deepNotes:"Healthy trend above 50/200 DMA with moderate 17% volatility." },
+      { sym:"PSUBNKBEES", name:"Nippon India ETF PSU Bank BeES", type:"ETF", sector:"PSU Banking", price:106.34, low52:87.46, high52:110.28, sma50:99.74, sma200:96.03, rsi:54.4, vol:25.2, maxDD:-30.1, pe:"9.5x", pb:"1.4x", roe:"~16.0%", de:"Index", verdict:"TACTICAL BUY", vClass:"v-tactical",
+        kidText:"Tracks government banks (SBI, BoB, etc.). Cheap valuation, though more bumpy than Nifty 50.",
+        news:"PSU banks up +15.9% over 1Y; watch NIM sensitivity following RBI's 50 bps repo rate hike.",
+        deepNotes:"Trading above 50/200 DMA. Attractive ~9.5x P/E value play." },
+      { sym:"PHARMABEES", name:"Nippon India Nifty Pharma ETF", type:"ETF", sector:"Healthcare / Pharma", price:32.64, low52:22.08, high52:32.64, sma50:28.90, sma200:26.32, rsi:83.8, vol:14.9, maxDD:-16.9, pe:"34.0x", pb:"4.6x", roe:"~15.5%", de:"Index", verdict:"WAIT FOR DIP", vClass:"v-wait",
+        kidText:"Great medicine companies ETF, BUT it just shot up fast (RSI 83.8) — wait for a small dip!",
+        news:"Pharma rallied sharply in mid-Dec 2026 on easing US tariff fears following India-US trade progress.",
+        deepNotes:"Highest Sharpe (1.23), but RSI is 83.8 at 52W High. Stagger entry toward ₹29–₹30." },
+      { sym:"TARIL", name:"Transformers & Rectifiers (India)", type:"STOCK", sector:"Power CapGoods", price:282.90, low52:229.58, high52:358.95, sma50:303.20, sma200:304.54, rsi:37.2, vol:56.2, maxDD:-62.9, pe:"30.0x", pb:"5.1x", roe:"18.0%", de:"0.08–0.30", verdict:"SATELLITE ≤14%", vClass:"v-wait",
+        kidText:"Huge ₹7,237 Cr order book, but its price swings wildly! Only put a small slice (3%–14%), never all your money.",
+        news:"Q2 FY27 PAT jumped +338% YoY with record ₹7,237 Cr order book; watch ~22% promoter pledge & World Bank sanctions overhang.",
+        deepNotes:"56.2% real 3Y vol creates geometric drag. Q1 FY28 backward integration (+200–300 bps margin) is key catalyst." },
+      { sym:"HDFCBANK", name:"HDFC Bank Limited", type:"STOCK", sector:"Private Banking", price:876.45, low52:680.20, high52:1001.60, sma50:787.60, sma200:773.51, rsi:66.3, vol:21.2, maxDD:-32.8, pe:"16.8x", pb:"2.2x", roe:"13.5%", de:"Bank", verdict:"HOLD / VALUE", vClass:"v-tactical",
+        kidText:"India's biggest private bank at a cheap price, though ICICI Bank has outperformed it with higher ROE.",
+        news:"Appointed 3 independent directors, revised deposit rates mid-Dec, and named Jefferies' top 2027 pick.",
+        deepNotes:"Cheap 16.8x P/E & 2.2x P/B, rebounding above 50/200 DMA." },
+      { sym:"CGPOWER", name:"CG Power & Industrial Solutions", type:"STOCK", sector:"Power & Semicon", price:802.00, low52:530.65, high52:976.50, sma50:817.69, sma200:839.49, rsi:48.1, vol:35.7, maxDD:-38.2, pe:"85.0x+", pb:"20x+", roe:"~26%", de:"Low", verdict:"AVOID (EXPENSIVE)", vClass:"v-avoid",
+        kidText:"Strong company, but the stock price is already very expensive (85x earnings), leaving little margin for error.",
+        news:"Semiconductor & power capex optimism largely priced in at >85x P/E.",
+        deepNotes:"Below 50/200 DMA. High valuation limits forward return vs risk." },
+      { sym:"ITBEES", name:"Nippon India ETF Nifty IT", type:"ETF", sector:"IT Services", price:36.33, low52:28.63, high52:43.29, sma50:35.71, sma200:33.38, rsi:47.6, vol:22.4, maxDD:-42.1, pe:"23.0x", pb:"6.0x", roe:"~28%", de:"Index", verdict:"UNDERWEIGHT", vClass:"v-avoid",
+        kidText:"Indian IT stocks have struggled over the last 3 years (-1.4%/yr). Nasdaq 100 (MON100) has performed much better.",
+        news:"Global IT discretionary spending remains cautious ahead of Q3 FY27 earnings.",
+        deepNotes:"Weak 3Y trend and higher sector drawdown risk." },
+      { sym:"SILVERBEES", name:"Nippon India Silver ETF", type:"ETF", sector:"Physical Silver", price:140.22, low52:138.40, high52:351.91, sma50:167.86, sma200:212.33, rsi:35.1, vol:41.5, maxDD:-60.7, pe:"N/A", pb:"N/A", roe:"Commodity", de:"None", verdict:"AVOID (HIGH VOL)", vClass:"v-avoid",
+        kidText:"Crashed -60% from its peak! Gold ETF is much safer for protecting your money.",
+        news:"Severe 2026 commodity correction wiped >60% off Silver's 52W peak.",
+        deepNotes:"41.5% volatility makes GOLDBEES strictly superior as a portfolio hedge." }
+    ];
+
+    const PORTFOLIOS_META = [
+      { id:"safe", title:"Plan A: Safe Core (ETF Only)", tag:"Lowest Risk", rec:false, desc:"100% liquid NSE ETFs. Zero single-company risk.",
+        items:[{sym:"NIFTYBEES",u:12,p:294.23},{sym:"MON100",u:7,p:292.02},{sym:"MOM100",u:30,p:67.56},{sym:"GOLDBEES",u:18,p:102.39},{sym:"PHARMABEES",u:16,p:32.64}] },
+      { id:"balanced", title:"Plan B: Balanced Growth", tag:"BEST RISK-REWARD", rec:true, desc:"ETFs + ICICIBANK, BEL & 3% TARIL satellite.",
+        items:[{sym:"NIFTYBEES",u:8,p:294.23},{sym:"ICICIBANK",u:1,p:1636.30},{sym:"MOM100",u:22,p:67.56},{sym:"MON100",u:5,p:292.02},{sym:"GOLDBEES",u:14,p:102.39},{sym:"BEL",u:3,p:419.20},{sym:"TARIL",u:1,p:282.90}] },
+      { id:"alpha", title:"Plan C: High-Alpha Aggressive", tag:"Max Upside", rec:false, desc:"Stock-heavy (M&M, BEL, ICICI, 14% TARIL) + hedges.",
+        items:[{sym:"M&M",u:1,p:3462.00},{sym:"BEL",u:4,p:419.20},{sym:"ICICIBANK",u:1,p:1636.30},{sym:"TARIL",u:5,p:282.90},{sym:"GOLDBEES",u:9,p:102.39},{sym:"MON100",u:3,p:292.02}] }
+    ];
+
+    const TRADE_TOP10 = [
+      { sym:"BAJAJFINSV", name:"Bajaj Finserv Ltd", price:1860.10, bias:"LONG", pattern:"EMA20 Pullback Bounce", atrPct:2.37, rsi:53.1,
+        entry:1860.10, sl:1831.43, t1:1899.80, t2:1924.07, s1:1842.67, r1:1869.27, win:53.8, t2Prob:5.7, ev:0.266, avgW:1.29, avgL:-0.93, volCr:180,
+        news:"Bajaj Finance allotted ₹1,823.84 Cr NCDs at 8.70% p.a. mid-Dec 2026; steady accumulation near ₹1,850–1,870." },
+      { sym:"M&M", name:"Mahindra & Mahindra Ltd", price:3462.00, bias:"LONG", pattern:"Bullish Momentum Breakout", atrPct:2.39, rsi:57.5,
+        entry:3462.00, sl:3408.16, t1:3536.55, t2:3582.11, s1:3432.17, r1:3525.47, win:49.9, t2Prob:5.7, ev:0.245, avgW:1.38, avgL:-0.89, volCr:749,
+        news:"Strong SUV & tractor demand heading into 2027; clean breakout above 50 & 200 DMA (₹749 Cr/day volume)." },
+      { sym:"ADANIENT", name:"Adani Enterprises Ltd", price:2385.80, bias:"SHORT", pattern:"Breakdown / Oversold Fade", atrPct:2.50, rsi:22.8,
+        entry:2385.80, sl:2424.56, t1:2332.13, t2:2299.34, s1:2383.33, r1:2424.83, win:57.4, t2Prob:2.8, ev:0.176, avgW:1.17, avgL:-1.16, volCr:323,
+        news:"Public NCDs (9.25% yield) listed on NSE Dec 16, 2026; equity under short-term selling pressure (RSI 22.8)." },
+      { sym:"HDFCBANK", name:"HDFC Bank Ltd", price:876.45, bias:"LONG", pattern:"Bullish Momentum Breakout", atrPct:1.84, rsi:66.3,
+        entry:876.45, sl:865.96, t1:890.97, t2:899.84, s1:864.32, r1:884.37, win:55.6, t2Prob:2.8, ev:0.180, avgW:0.91, avgL:-0.73, volCr:2149,
+        news:"Appointed 3 independent directors, revised deposit rates mid-Dec, and named Jefferies' top 2027 pick." },
+      { sym:"WIPRO", name:"Wipro Ltd", price:186.80, bias:"SHORT", pattern:"Breakdown / Oversold Fade", atrPct:2.76, rsi:41.9,
+        entry:186.80, sl:190.15, t1:182.17, t2:179.33, s1:184.23, r1:190.67, win:53.4, t2Prob:2.8, ev:0.159, avgW:1.16, avgL:-0.98, volCr:158,
+        news:"IT sector facing global discretionary spend caution ahead of Q3 FY27 earnings." },
+      { sym:"ULTRACEMCO", name:"UltraTech Cement Ltd", price:12119.00, bias:"SHORT", pattern:"Bearish Lower-High Trend", atrPct:2.10, rsi:49.3,
+        entry:12119.00, sl:12284.56, t1:11889.76, t2:11749.66, s1:11933.33, r1:12133.33, win:52.3, t2Prob:0.9, ev:0.182, avgW:1.15, avgL:-0.88, volCr:297,
+        news:"Announced ₹13,779 Cr capex plan in mid-Dec 2026 to scale capacity to 272.9 MTPA; consolidating near ₹12,133." },
+      { sym:"INFY", name:"Infosys Ltd", price:1098.90, bias:"SHORT", pattern:"Breakdown / Oversold Fade", atrPct:3.06, rsi:39.7,
+        entry:1098.90, sl:1120.77, t1:1068.62, t2:1050.12, s1:1086.57, r1:1110.67, win:51.2, t2Prob:0.9, ev:0.149, avgW:1.30, avgL:-1.06, volCr:1234,
+        news:"Faced ~2–2.8% mid-Dec selling pressure tracking Nifty IT weakness." },
+      { sym:"EICHERMOT", name:"Eicher Motors Ltd", price:8411.00, bias:"LONG", pattern:"Bullish Momentum Breakout", atrPct:2.03, rsi:66.3,
+        entry:8411.00, sl:8299.97, t1:8564.74, t2:8658.69, s1:8277.00, r1:8420.00, win:51.9, t2Prob:2.8, ev:0.177, avgW:1.16, avgL:-0.88, volCr:292,
+        news:"Featured among Dec 2026 Nifty gainers on strong Royal Enfield demand." },
+      { sym:"INDUSINDBK", name:"IndusInd Bank Ltd", price:1015.45, bias:"LONG", pattern:"Bullish Momentum Breakout", atrPct:2.74, rsi:65.1,
+        entry:1015.45, sl:997.38, t1:1040.47, t2:1055.76, s1:969.65, r1:995.25, win:51.5, t2Prob:2.8, ev:0.136, avgW:1.34, avgL:-1.15, volCr:406,
+        news:"Highlighted on institutional brokerage focus lists (CLSA) for CV cycle recovery." },
+      { sym:"CIPLA", name:"Cipla Ltd", price:1589.50, bias:"LONG", pattern:"Bullish Momentum Breakout", atrPct:2.15, rsi:78.4,
+        entry:1589.50, sl:1567.29, t1:1620.25, t2:1639.04, s1:1505.20, r1:1533.80, win:48.9, t2Prob:3.8, ev:0.158, avgW:1.09, avgL:-0.73, volCr:464,
+        news:"Surged >4% on Dec 18, 2026 to hit a fresh 52-week high on easing US tariff fears." }
+    ];
+
+    const INDEX_NEWS = {
+      "NIFTY 50": "Consolidating near 25,728 after RBI's +50 bps hike to 6.00% & 7.9% GDP. FIIs net cash buyers mid-Dec while hedging futures.",
+      "NIFTY NEXT 50": "High-beta domestic growth proxy; sharper intraday swings around RBI liquidity cues.",
+      "BANK NIFTY": "Sensitive to RBI's 50 bps repo rate hike & NIM outlook; strong intraday liquidity around 63,900.",
+      "NIFTY PHARMA": "Surged Dec 18, 2026 as US tariff fears eased following India-US trade progress.",
+      "NIFTY AUTO": "Supported by SUV/2W demand and festive/year-end auto dispatches.",
+      "NIFTY IT": "Underperforming broader market on cautious US enterprise tech spending; Bearish intraday tilt.",
+      "S&P 500 (US)": "US Fed rates near 4.0% with resilient corporate earnings; sets overnight global risk tone.",
+      "NASDAQ (US)": "Cooling AI rally created sharp intraday swings around 24,490."
+    };
+
+    let state = { mode:"simple", app:"invest", horizon:3, budget:10000, cat:"ALL", search:"", tradeCap:10000, lev:1, idxCap:10000 };
+    const fmtINR = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
+
+    function buildSparkSVG(arr, color="#38bdf8") {
+      if (!arr || arr.length < 2) return "";
+      const w = 260, h = 42, pad = 4;
+      const min = Math.min(...arr), max = Math.max(...arr), span = (max - min) || 1;
+      const pts = arr.map((v, i) => `${(pad + (i/(arr.length-1))*(w-pad*2)).toFixed(1)},${(pad + (h-pad*2)*(1-(v-min)/span)).toFixed(1)}`).join(" ");
+      return `<svg viewBox="0 0 ${w} ${h}" style="width:100%; height:42px; display:block;"><polyline fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${pts}" /></svg>`;
+    }
+
+    // PDF Exports
+    window.downloadInvestPDF = function(e, sym) {
+      if (e) e.stopPropagation();
+      const a = INVEST_META.find(x => x.sym === sym), yr = String(state.horizon), d = SIM_DATA.invest[sym][yr];
+      const b = state.budget, units = Math.floor(b / a.price), spent = units * a.price;
+      generateStockPDF({
+        sym: a.sym, title: a.name, subtitle: `${a.type} • ${a.sector} • ${yr}-Year Study`, badge: a.verdict,
+        spark: SIM_DATA.sparks[sym], chartColor: a.price >= a.sma50 ? "#10b981" : "#ef4444",
+        chartTitle: `${a.sym} — 60-Day Real NSE Trend (50DMA Rs ${a.sma50} / 200DMA Rs ${a.sma200})`,
+        kpis: [
+          { label: "Current Price", val: `Rs ${a.price}` },
+          { label: `${yr}Y Win Prob`, val: `${d.win}%`, color: "#059669" },
+          { label: `Expected Profit`, val: `+Rs ${Math.round(spent*d.ev/100).toLocaleString("en-IN")}`, color: "#0284c7" },
+          { label: "Loss >=20% Risk", val: `${d.dd20}%`, color: d.dd20 > 15 ? "#e11d48" : "#059669" }
+        ],
+        chartAnalysis: `${a.deepNotes} 52W: Rs ${a.low52}-Rs ${a.high52}. P/E: ${a.pe}, P/B: ${a.pb}, ROE: ${a.roe}, D/E: ${a.de}, RSI(14): ${a.rsi}.`,
+        mathLines: [
+          `Horizon: ${yr}Y | Budget: Rs ${b.toLocaleString("en-IN")} -> ${units} units (Rs ${spent.toLocaleString("en-IN")})`,
+          `50,000-Path Simulation: Win ${d.win}% (Avg +${d.avgWin}%) | Loss ${d.loss}% (Avg ${d.avgLoss}%)`,
+          `EV = (${(d.win/100).toFixed(3)} x +${d.avgWin}%) + (${(d.loss/100).toFixed(3)} x ${d.avgLoss}%) = +${d.ev}% (+Rs ${Math.round(spent*d.ev/100).toLocaleString("en-IN")})`,
+          `P10: ${d.p10>0?'+':''}${d.p10}% | Median (P50): +${d.med}% (${d.medCagr}% CAGR) | P90: +${d.p90}%`
+        ],
+        newsText: a.news,
+        assumptions: "Blends 35% empirical 3Y drift (capped [-5%, +28%]) + 65% fundamental forward drift, preserving exact 742-day NSE volatility."
+      });
+    };
+
+    window.downloadTradePDF = function(e, sym) {
+      if (e) e.stopPropagation();
+      const t = TRADE_TOP10.find(x => x.sym === sym);
+      const cap = state.tradeCap * state.lev, qty = Math.floor(cap / t.price), posVal = qty * t.price;
+      const p1 = Math.abs(t.t1 - t.entry)*qty, p2 = Math.abs(t.t2 - t.entry)*qty, slL = Math.abs(t.entry - t.sl)*qty;
+      generateStockPDF({
+        sym: t.sym, title: t.name, subtitle: `Nifty 50 Intraday Setup • ${t.bias} • ${t.pattern}`, badge: `${t.bias} (${t.win}% Win)`,
+        spark: SIM_DATA.sparks[sym], chartColor: t.bias === "LONG" ? "#10b981" : "#ef4444",
+        chartTitle: `${t.sym} — 60-Day OHLC Trend | S1: Rs ${t.s1} | R1: Rs ${t.r1} | ATR: ${t.atrPct}%`,
+        kpis: [
+          { label: "Entry", val: `Rs ${t.entry}` },
+          { label: "Stop-Loss", val: `Rs ${t.sl}`, color: "#e11d48" },
+          { label: "Target 1 / 2", val: `Rs ${t.t1} / ${t.t2}`, color: "#059669" },
+          { label: "6M Win Prob", val: `${t.win}%`, color: "#0284c7" }
+        ],
+        chartAnalysis: `Intraday Bias: ${t.bias} (${t.pattern}). Entry: Rs ${t.entry}, SL: Rs ${t.sl} (0.65x ATR), T1: Rs ${t.t1} (0.90x ATR), T2: Rs ${t.t2} (1.45x ATR). S1: Rs ${t.s1}, R1: Rs ${t.r1}, RSI: ${t.rsi}.`,
+        mathLines: [
+          `Intraday Capital: Rs ${state.tradeCap.toLocaleString("en-IN")} (${state.lev}x) -> ${qty} qty (Rs ${Math.round(posVal).toLocaleString("en-IN")})`,
+          `6M Backtest + 25k MC: Win ${t.win}% | Loss ${(100-t.win).toFixed(1)}% | T2 Hit: ${t.t2Prob}%`,
+          `EV/Trade = (${(t.win/100).toFixed(3)} x +${t.avgW}%) + (${((100-t.win)/100).toFixed(3)} x ${t.avgL}%) = +${t.ev}% (Rs ${Math.round(posVal*t.ev/100).toLocaleString("en-IN")})`,
+          `Profit @ T1: +Rs ${Math.round(p1).toLocaleString("en-IN")} | T2: +Rs ${Math.round(p2).toLocaleString("en-IN")} | Risk @ SL: -Rs ${Math.round(slL).toLocaleString("en-IN")}`
+        ],
+        newsText: t.news,
+        assumptions: "Same-day intraday setup backtested on 6 months of Nifty 50 daily OHLCV bars. Strictly exit by market close."
+      });
+    };
+
+    window.downloadIndexPDF = function(e, sym) {
+      if (e) e.stopPropagation();
+      const idx = SIM_DATA.indices.find(x => x.sym === sym), c = state.idxCap;
+      const b = idx.bull, s = idx.bear;
+      const bP1 = c * ((b.t1 - b.entry)/b.entry), bSL = c * ((b.entry - b.sl)/b.entry);
+      const sP1 = c * ((s.entry - s.t1)/s.entry), sSL = c * ((s.sl - s.entry)/s.entry);
+      generateStockPDF({
+        sym: idx.sym, title: idx.sym, subtitle: `${idx.cat} • Intraday Bull & Bear Dual Setup`, badge: `Bull ${b.win}% | Bear ${s.win}%`,
+        spark: SIM_DATA.sparks[sym], chartColor: "#8b5cf6",
+        chartTitle: `${idx.sym} — 60-Day Intraday Trend | S1: ${idx.s1} | R1: ${idx.r1} | ATR: ${idx.atrPct}%`,
+        kpis: [
+          { label: "Index Level", val: `${idx.price}` },
+          { label: "Bullish Win%", val: `${b.win}%`, color: "#059669" },
+          { label: "Bearish Win%", val: `${s.win}%`, color: "#e11d48" },
+          { label: "RSI / ATR%", val: `${idx.rsi} / ${idx.atrPct}%`, color: "#7c3aed" }
+        ],
+        chartAnalysis: `BULLISH (LONG): Entry ${b.entry}, SL ${b.sl}, T1 ${b.t1}, T2 ${b.t2}. BEARISH (SHORT): Entry ${s.entry}, SL ${s.sl}, T1 ${s.t1}, T2 ${s.t2}. Floor Pivots S1: ${idx.s1}, R1: ${idx.r1}.`,
+        mathLines: [
+          `Calculation on Rs ${c.toLocaleString("en-IN")} Intraday Capital:`,
+          `BULLISH: Win ${b.win}% | EV ${b.ev>=0?'+':''}${b.ev}% | T1 Profit: +Rs ${Math.round(bP1).toLocaleString("en-IN")} | SL Risk: -Rs ${Math.round(bSL).toLocaleString("en-IN")}`,
+          `BEARISH: Win ${s.win}% | EV ${s.ev>=0?'+':''}${s.ev}% | T1 Profit: +Rs ${Math.round(sP1).toLocaleString("en-IN")} | SL Risk: -Rs ${Math.round(sSL).toLocaleString("en-IN")}`,
+          `Avg Bull Win/Loss: +${b.avgW}% / ${b.avgL}% | Avg Bear Win/Loss: +${s.avgW}% / ${s.avgL}%`
+        ],
+        newsText: INDEX_NEWS[idx.sym] || "Tracking RBI 6.00% repo rate, 7.9% GDP, and FII cash vs futures positioning.",
+        assumptions: "Intraday-only backtest over 6M real daily OHLCV bars + 25,000-path Monte Carlo simulation."
+      });
+    };
+
+    function renderAll() {
+      if (!SIM_DATA) return;
+      document.body.classList.toggle("detailed-mode", state.mode === "deep");
+      document.body.classList.remove("theme-invest", "theme-trade", "theme-indices");
+      document.body.classList.add(`theme-${state.app}`);
+
+      document.getElementById("investSection").classList.toggle("hidden", state.app !== "invest");
+      document.getElementById("tradeSection").classList.toggle("hidden", state.app !== "trade");
+      document.getElementById("indicesSection").classList.toggle("hidden", state.app !== "indices");
+      // Strictly show 1Y-5Y ONLY on Invest! Zero 1Y-5Y on Trade or Indices!
+      document.getElementById("horizonToggle").classList.toggle("hidden", state.app !== "invest");
+
+      if (state.app === "invest") renderInvest();
+      else if (state.app === "trade") renderTrade();
+      else renderIndices();
+    }
+
+    function renderInvest() {
+      const b = state.budget, yr = String(state.horizon);
+      document.getElementById("heroAmtText").textContent = fmtINR(b);
+      document.getElementById("heroYrText").textContent = `${yr} Year${yr==="1"?"":"s"}`;
+
+      const planB = SIM_DATA.portfolios.balanced[yr];
+      document.getElementById("spotHorizonTag").textContent = `${yr}-Year Plan B`;
+      document.getElementById("spotWin").textContent = `${planB.win}%`;
+      document.getElementById("spotProfit").textContent = `+${fmtINR(b*planB.ev/100)}`;
+      document.getElementById("spotMedVal").textContent = fmtINR(b*(1+planB.med/100));
+      document.getElementById("spotRisk").textContent = `${planB.dd20}%`;
+
+      const scale = b / 10000;
+      document.getElementById("portfolioGrid").innerHTML = PORTFOLIOS_META.map(p => {
+        const d = SIM_DATA.portfolios[p.id][yr];
+        const baseTot = p.items.reduce((a,x) => a + x.u*x.p, 0);
+        const rowsHtml = p.items.map(it => {
+          const u = Math.max(0, Math.round(it.u*scale)), pct = (it.u*it.p/baseTot*100).toFixed(1);
+          return `<div class="alloc-item"><strong>${it.sym} <span style="color:var(--blue);font-size:10.5px;">(${pct}%)</span></strong><span style="font-family:monospace;font-size:11px;color:var(--text-secondary);">${u} units • ${fmtINR(u*it.p)}</span></div>`;
+        }).join("");
+        return `<div class="ios-bento" style="padding:18px; position:relative; display:flex; flex-direction:column; gap:10px; ${p.rec?'border-color:rgba(52,211,153,0.55);':''}">
+          ${p.rec?'<div style="position:absolute;top:-10px;right:16px;background:linear-gradient(90deg,#10b981,#38bdf8);color:#000;font-size:10px;font-weight:800;padding:3px 10px;border-radius:999px;">★ RECOMMENDED</div>':''}
+          <div><span style="font-size:10.5px;color:var(--blue);font-weight:700;">${p.tag}</span><h3 style="font-size:17px;font-weight:800;">${p.title}</h3><p style="font-size:11.5px;color:var(--text-secondary);">${p.desc}</p></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px;"><span class="text-green"><strong>${d.win}%</strong> Profit</span><span class="text-rose"><strong>${d.loss}%</strong> Loss</span></div><div class="prob-bar-wrap"><div class="prob-bar-win" style="width:${d.win}%"></div></div></div>
+          <div class="kpi-row"><div class="kpi-mini"><div class="kpi-label">Expected Profit</div><div class="kpi-val text-green">+${fmtINR(b*d.ev/100)}</div></div><div class="kpi-mini"><div class="kpi-label">Median (${yr}Y)</div><div class="kpi-val text-blue">${fmtINR(b*(1+d.med/100))}</div></div></div>
+          ${state.mode==='deep'?`<div class="formula-box" style="margin-top:0;font-size:10.5px;">EV = (${(d.win/100).toFixed(3)}×+${d.avgWin}%) + (${(d.loss/100).toFixed(3)}×${d.avgLoss}%) = <strong>+${d.ev}%</strong> | Loss≥20%: ${d.dd20}%</div>`:''}
+          <div>${rowsHtml}</div>
+        </div>`;
+      }).join("");
+
+      const filtered = INVEST_META.filter(a => {
+        if (state.cat==="ETF" && a.type!=="ETF") return false;
+        if (state.cat==="STOCK" && a.type!=="STOCK") return false;
+        if (state.cat==="BUY" && !a.vClass.includes("buy")) return false;
+        if (state.search && !a.sym.toLowerCase().includes(state.search) && !a.name.toLowerCase().includes(state.search)) return false;
+        return true;
+      });
+      document.getElementById("assetsGrid").innerHTML = filtered.map(a => {
+        const d = SIM_DATA.invest[a.sym][yr], units = Math.floor(b/a.price), spent = units*a.price;
+        const spark = SIM_DATA.sparks[a.sym], sc = a.price>=a.sma50?"#34d399":"#fb7185";
+        return `<div class="ios-bento" style="padding:17px; cursor:pointer; display:flex; flex-direction:column; gap:10px;" onclick="openInvestModal('${a.sym}')">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+            <div><div style="font-size:16.5px;font-weight:800;">${a.sym} <span style="font-size:10.5px;color:var(--text-muted);">${a.type}</span></div><div style="font-size:11.5px;color:var(--text-secondary);">${a.name}</div></div>
+            <span class="verdict-tag ${a.vClass}">${a.verdict}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;"><div style="font-family:monospace;font-size:20px;font-weight:700;">₹${a.price.toLocaleString("en-IN")}</div><div style="font-size:11.5px;color:var(--blue);font-weight:600;">${units} units (${fmtINR(spent)})</div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px;"><span class="text-green"><strong>${d.win}%</strong> Profit</span><span class="text-rose"><strong>${d.loss}%</strong> Loss</span></div><div class="prob-bar-wrap"><div class="prob-bar-win" style="width:${d.win}%"></div></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;background:rgba(255,255,255,0.035);padding:8px 10px;border-radius:11px;">
+            <div><span style="color:var(--text-secondary);font-size:10px;display:block;">Expected Profit (${yr}Y)</span><strong class="text-green">+${fmtINR(spent*d.ev/100)} (+${d.ev}%)</strong></div>
+            <div style="text-align:right;"><span style="color:var(--text-secondary);font-size:10px;display:block;">Median Value</span><strong class="text-blue">${fmtINR(spent*(1+d.med/100))}</strong></div>
+          </div>
+          ${state.mode==='simple'
+            ? `<div class="kid-explain">${a.kidText}</div>`
+            : `<div class="spark-wrap"><div style="font-size:10px;color:var(--text-secondary);margin-bottom:2px;">60D Chart • 50DMA ₹${a.sma50} / 200DMA ₹${a.sma200}</div>${buildSparkSVG(spark,sc)}</div>
+               <div class="deep-metrics"><div class="dm-box"><span>P/E • ROE</span><strong>${a.pe} • ${a.roe}</strong></div><div class="dm-box"><span>RSI (14)</span><strong>${a.rsi}</strong></div><div class="dm-box"><span>Vol / DD</span><strong>${a.vol}% / ${a.maxDD}%</strong></div></div>`}
+          <div class="card-btn-row"><button class="card-footer-btn">Chart, News & Math →</button><button class="pdf-mini-btn" onclick="downloadInvestPDF(event,'${a.sym}')">📄 PDF</button></div>
+        </div>`;
+      }).join("");
+    }
+
+    function renderTrade() {
+      const cap = state.tradeCap * state.lev;
+      document.getElementById("tradeGrid").innerHTML = TRADE_TOP10.map((t, i) => {
+        const qty = Math.floor(cap / t.price), posVal = qty * t.price;
+        const p1 = Math.abs(t.t1 - t.entry)*qty, p2 = Math.abs(t.t2 - t.entry)*qty, slL = Math.abs(t.entry - t.sl)*qty;
+        const isWide = (i === 0 || i === 3);
+        const cls = t.bias === "LONG" ? "m-long" : "m-short";
+        return `
+          <div class="metro-tile-wrap ${isWide?'wide':''} ${tilesFlipped?'flipped':''}" onclick="openTradeModal('${t.sym}')">
+            <div class="metro-tile-inner">
+              <!-- METRO FRONT -->
+              <div class="metro-face metro-front ${cls}">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                  <div>
+                    <div style="font-size:11px; font-weight:700; opacity:0.85;">#${i+1} INTRADAY • ${t.pattern}</div>
+                    <div style="font-size:21px; font-weight:800; letter-spacing:-0.02em;">${t.sym}</div>
+                  </div>
+                  <div style="text-align:right;">
+                    <span style="background:rgba(0,0,0,0.45); padding:3px 9px; font-size:11px; font-weight:800;">${t.bias}</span>
+                    <div style="font-family:monospace; font-size:18px; font-weight:700; margin-top:4px;">₹${t.price}</div>
+                  </div>
+                </div>
+                <div class="metro-kpi-strip">
+                  <div><span>Win Prob</span><strong class="text-green">${t.win}%</strong></div>
+                  <div><span>Entry</span><strong>₹${t.entry}</strong></div>
+                  <div><span>Stop-Loss</span><strong class="text-rose">₹${t.sl}</strong></div>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px;">
+                  <span>${qty} qty (${fmtINR(posVal)}) • Hover/Flip for Targets</span>
+                  <button class="pdf-mini-btn" style="padding:4px 9px;" onclick="downloadTradePDF(event,'${t.sym}')">📄 PDF</button>
+                </div>
+              </div>
+
+              <!-- METRO BACK (FLIPPED) -->
+              <div class="metro-face metro-back">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <strong style="color:#38bdf8; font-size:14px;">${t.sym} TARGETS & NEWS</strong>
+                  <span style="font-family:monospace; font-size:12px; color:#34d399;">EV: +${t.ev}%/trade</span>
+                </div>
+                <div class="metro-kpi-strip">
+                  <div><span>Target 1</span><strong class="text-green">₹${t.t1} (+${fmtINR(p1)})</strong></div>
+                  <div><span>Target 2</span><strong class="text-blue">₹${t.t2} (+${fmtINR(p2)})</strong></div>
+                  <div><span>SL Risk</span><strong class="text-rose">-${fmtINR(slL)}</strong></div>
+                </div>
+                <div style="font-size:11px; color:#fde68a; line-height:1.35; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;">📰 ${t.news}</div>
+                <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px;">
+                  <span style="color:#94a3b8;">Click tile for Intraday Calculator →</span>
+                  <button class="pdf-mini-btn" style="padding:4px 9px;" onclick="downloadTradePDF(event,'${t.sym}')">📄 PDF</button>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderIndices() {
+      const c = state.idxCap;
+      const anims = ["f-a", "f-b", "f-c"];
+      document.getElementById("indicesGrid").innerHTML = SIM_DATA.indices.map((idx, i) => {
+        const b = idx.bull, s = idx.bear, spark = SIM_DATA.sparks[idx.sym];
+        const bProf = c * ((b.t1 - b.entry)/b.entry), bRisk = c * ((b.entry - b.sl)/b.entry);
+        const sProf = c * ((s.entry - s.t1)/s.entry), sRisk = c * ((s.sl - s.entry)/s.entry);
+        return `
+          <div class="arch-card ${anims[i % 3]}" onclick="openIndexModal('${idx.sym}')">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+              <div>
+                <div style="font-size:18px; font-weight:800;">${idx.sym}</div>
+                <div style="font-size:11.5px; color:var(--text-secondary);">${idx.cat} • RSI: ${idx.rsi} • ATR: ${idx.atrPct}%</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-family:monospace; font-size:19px; font-weight:800; color:#e0e7ff;">${idx.price.toLocaleString("en-IN")}</div>
+                <span style="font-size:10.5px; color:var(--violet);">S1: ${idx.s1} | R1: ${idx.r1}</span>
+              </div>
+            </div>
+
+            <!-- 2 POSITIONS: BULLISH & BEARISH WITH INDIVIDUAL CALCULATION -->
+            <div class="dual-pos-grid">
+              <div class="pos-box pos-bull">
+                <strong class="text-green">▲ BULLISH (LONG) • ${b.win}% Win</strong><br>
+                Entry: <strong>${b.entry}</strong> | SL: <strong class="text-rose">${b.sl}</strong><br>
+                T1: <strong>${b.t1}</strong> | T2: <strong>${b.t2}</strong><br>
+                On ${fmtINR(c)}: <strong class="text-green">+${fmtINR(bProf)}</strong> / <strong class="text-rose">-${fmtINR(bRisk)}</strong>
+              </div>
+              <div class="pos-box pos-bear">
+                <strong class="text-rose">▼ BEARISH (SHORT) • ${s.win}% Win</strong><br>
+                Entry: <strong>${s.entry}</strong> | SL: <strong class="text-rose">${s.sl}</strong><br>
+                T1: <strong>${s.t1}</strong> | T2: <strong>${s.t2}</strong><br>
+                On ${fmtINR(c)}: <strong class="text-green">+${fmtINR(sProf)}</strong> / <strong class="text-rose">-${fmtINR(sRisk)}</strong>
+              </div>
+            </div>
+
+            <div class="spark-wrap"><div style="font-size:10px;color:var(--text-secondary);margin-bottom:2px;">60-Day Intraday Trend • 50DMA: ${idx.sma50} | 200DMA: ${idx.sma200}</div>${buildSparkSVG(spark, '#a78bfa')}</div>
+            <div style="font-size:11px; color:#ddd6fe; background:rgba(139,92,246,0.1); padding:7px 9px; border-radius:9px; line-height:1.4;">🌍 ${INDEX_NEWS[idx.sym] || ''}</div>
+
+            <div class="card-btn-row">
+              <button class="card-footer-btn">Open Dual Calculator & Chart →</button>
+              <button class="pdf-mini-btn" onclick="downloadIndexPDF(event,'${idx.sym}')">📄 PDF</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    // MODALS
+    window.openInvestModal = function(sym) {
+      const a = INVEST_META.find(x => x.sym === sym), yr = String(state.horizon), d = SIM_DATA.invest[sym][yr];
+      const b = state.budget, units = Math.floor(b/a.price), spent = units*a.price, spark = SIM_DATA.sparks[sym];
+      document.getElementById("modalPdfBtn").onclick = () => downloadInvestPDF(null, sym);
+      document.getElementById("modalContent").innerHTML = `
+        <span class="verdict-tag ${a.vClass}">${a.verdict}</span>
+        <h2 style="font-size:23px; font-weight:800; margin-top:8px;">${a.name} (${a.sym}) — ${yr}-Year Study</h2>
+        <div class="news-box"><strong>📰 Dec 2026 News & Catalyst:</strong> ${a.news}</div>
+        <div class="kpi-row" style="grid-template-columns:repeat(4,1fr); margin-top:12px;">
+          <div class="kpi-mini"><div class="kpi-label">Price</div><div class="kpi-val">₹${a.price}</div></div>
+          <div class="kpi-mini"><div class="kpi-label">Units (${fmtINR(b)})</div><div class="kpi-val text-blue">${units}</div></div>
+          <div class="kpi-mini"><div class="kpi-label">${yr}Y Win %</div><div class="kpi-val text-green">${d.win}%</div></div>
+          <div class="kpi-mini"><div class="kpi-label">Loss ≥20%</div><div class="kpi-val ${d.dd20>15?'text-rose':'text-green'}">${d.dd20}%</div></div>
+        </div>
+        <div class="chart-canvas-wrap"><div style="font-size:12px;font-weight:700;margin-bottom:6px;">60-Day Real NSE Chart • 50DMA ₹${a.sma50} | 200DMA ₹${a.sma200} | RSI ${a.rsi}</div>${buildSparkSVG(spark,'#38bdf8')}</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="kpi-mini"><div class="kpi-label">Financials & Quick Details</div><div style="font-size:12.5px;margin-top:5px;line-height:1.65;">Sector: <strong>${a.sector}</strong> | P/E: <strong>${a.pe}</strong> | P/B: <strong>${a.pb}</strong><br>ROE: <strong>${a.roe}</strong> | D/E: <strong>${a.de}</strong> | 52W: <strong>₹${a.low52}–₹${a.high52}</strong></div></div>
+          <div class="kpi-mini"><div class="kpi-label">Deep Study Notes</div><div style="font-size:12.5px;margin-top:5px;line-height:1.6;">${a.deepNotes}</div></div>
+        </div>
+        <div class="formula-box"><strong>Expected Value (${yr}Y):</strong> (${(d.win/100).toFixed(3)}×+${d.avgWin}%) + (${(d.loss/100).toFixed(3)}×${d.avgLoss}%) = <strong>+${d.ev}% (+${fmtINR(spent*d.ev/100)})</strong> | P10: ${d.p10}% | Med: +${d.med}% | P90: +${d.p90}%</div>`;
+      document.getElementById("deepModal").classList.add("open");
+    };
+
+    window.openTradeModal = function(sym) {
+      const t = TRADE_TOP10.find(x => x.sym === sym), spark = SIM_DATA.sparks[sym];
+      document.getElementById("modalPdfBtn").onclick = () => downloadTradePDF(null, sym);
+      document.getElementById("modalContent").innerHTML = `
+        <span class="verdict-tag ${t.bias==='LONG'?'v-buy':'v-avoid'}">${t.bias} • ${t.pattern} • SAME-DAY INTRADAY</span>
+        <h2 style="font-size:23px; font-weight:800; margin-top:8px;">${t.name} (${t.sym}) — Intraday Study</h2>
+        <div class="news-box"><strong>📰 Dec 2026 News & Catalyst:</strong> ${t.news}</div>
+        <div class="kpi-row" style="grid-template-columns:repeat(4,1fr); margin-top:12px;">
+          <div class="kpi-mini"><div class="kpi-label">Entry</div><div class="kpi-val">₹${t.entry}</div></div>
+          <div class="kpi-mini"><div class="kpi-label">Stop-Loss</div><div class="kpi-val text-rose">₹${t.sl}</div></div>
+          <div class="kpi-mini"><div class="kpi-label">Target 1</div><div class="kpi-val text-green">₹${t.t1}</div></div>
+          <div class="kpi-mini"><div class="kpi-label">Target 2</div><div class="kpi-val text-blue">₹${t.t2}</div></div>
+        </div>
+        <div class="chart-canvas-wrap"><div style="font-size:12px;font-weight:700;margin-bottom:6px;">60-Day OHLC Trend • S1: ₹${t.s1} | R1: ₹${t.r1} | ATR: ${t.atrPct}% | RSI: ${t.rsi} | Vol: ₹${t.volCr} Cr/day</div>${buildSparkSVG(spark, t.bias==='LONG'?'#34d399':'#fb7185')}</div>
+        <div class="budget-box" style="margin-top:10px;">
+          <div class="budget-top">
+            <span style="font-size:13px;font-weight:700;color:var(--amber);">🧮 Live Intraday Profit & Risk Calculator</span>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <div class="budget-input-wrap"><span>₹</span><input type="number" id="mTradeCap" class="budget-input" value="${state.tradeCap}" min="1000" step="500" style="width:95px;font-size:16px;" /></div>
+              <select id="mTradeLev" style="background:#111827;color:#fff;border:1px solid rgba(255,255,255,0.2);border-radius:10px;padding:6px 10px;font-weight:600;">
+                <option value="1" ${state.lev===1?'selected':''}>1× Cash</option>
+                <option value="5" ${state.lev===5?'selected':''}>5× MIS</option>
+              </select>
+            </div>
+          </div>
+          <div id="mTradeMath"></div>
+        </div>`;
+      const upd = () => {
+        const cap = (Number(document.getElementById("mTradeCap").value)||10000) * Number(document.getElementById("mTradeLev").value);
+        const qty = Math.floor(cap/t.price), pv = qty*t.price, p1 = Math.abs(t.t1-t.entry)*qty, p2 = Math.abs(t.t2-t.entry)*qty, slL = Math.abs(t.entry-t.sl)*qty, lp = (100-t.win).toFixed(1);
+        document.getElementById("mTradeMath").innerHTML = `<div class="formula-box" style="margin-top:6px;">
+          Position: <strong>${qty} qty (${fmtINR(pv)})</strong> | Win: <strong class="text-green">${t.win}%</strong> | Loss: <strong class="text-rose">${lp}%</strong> | T2 Hit: ${t.t2Prob}%<br>
+          EV = (${(t.win/100).toFixed(3)}×+${t.avgW}%) + (${(lp/100).toFixed(3)}×${t.avgL}%) = <strong>+${t.ev}% (${fmtINR(pv*t.ev/100)})</strong><br>
+          T1 Profit: <strong class="text-green">+${fmtINR(p1)}</strong> | T2 Profit: <strong class="text-blue">+${fmtINR(p2)}</strong> | SL Risk: <strong class="text-rose">-${fmtINR(slL)}</strong>
+        </div>`;
+      };
+      document.getElementById("mTradeCap").oninput = upd; document.getElementById("mTradeLev").onchange = upd; upd();
+      document.getElementById("deepModal").classList.add("open");
+    };
+
+    window.openIndexModal = function(sym) {
+      const idx = SIM_DATA.indices.find(x => x.sym === sym), b = idx.bull, s = idx.bear, spark = SIM_DATA.sparks[sym];
+      document.getElementById("modalPdfBtn").onclick = () => downloadIndexPDF(null, sym);
+      document.getElementById("modalContent").innerHTML = `
+        <span class="verdict-tag v-tactical">${idx.cat} • INTRADAY BULL & BEAR POSITIONS</span>
+        <h2 style="font-size:23px; font-weight:800; margin-top:8px;">${idx.sym} (${idx.price}) — Intraday Study</h2>
+        <div class="news-box"><strong>🌍 Dec 2026 Macro & Foreign Cues:</strong> ${INDEX_NEWS[idx.sym] || ''}</div>
+        <div class="chart-canvas-wrap"><div style="font-size:12px;font-weight:700;margin-bottom:6px;">60-Day Index Trend • S1: ${idx.s1} | R1: ${idx.r1} | 50DMA: ${idx.sma50} | 200DMA: ${idx.sma200} | RSI: ${idx.rsi}</div>${buildSparkSVG(spark,'#a78bfa')}</div>
+        <div class="budget-box">
+          <div class="budget-top">
+            <span style="font-size:13px;font-weight:700;color:var(--violet);">🧮 Individual Index Intraday Calculator (Bullish vs Bearish)</span>
+            <div class="budget-input-wrap"><span>₹</span><input type="number" id="mIdxCap" class="budget-input" value="${state.idxCap}" min="1000" step="500" style="width:105px;font-size:16px;" /></div>
+          </div>
+          <div id="mIdxMath"></div>
+        </div>`;
+      const updIdx = () => {
+        const cap = Number(document.getElementById("mIdxCap").value)||10000;
+        const bP1 = cap*((b.t1-b.entry)/b.entry), bP2 = cap*((b.t2-b.entry)/b.entry), bSL = cap*((b.entry-b.sl)/b.entry);
+        const sP1 = cap*((s.entry-s.t1)/s.entry), sP2 = cap*((s.entry-s.t2)/s.entry), sSL = cap*((s.sl-s.entry)/s.entry);
+        document.getElementById("mIdxMath").innerHTML = `<div class="dual-pos-grid" style="margin-top:8px;">
+          <div class="pos-box pos-bull">
+            <strong class="text-green">▲ BULLISH (LONG) • Win ${b.win}% / Loss ${b.loss}%</strong><br>
+            Entry: <strong>${b.entry}</strong> | SL: <strong class="text-rose">${b.sl}</strong> | T1: <strong>${b.t1}</strong> | T2: <strong>${b.t2}</strong><br>
+            EV: <strong>${b.ev>=0?'+':''}${b.ev}%</strong> (${fmtINR(cap*b.ev/100)})<br>
+            T1: <strong class="text-green">+${fmtINR(bP1)}</strong> | T2: <strong class="text-blue">+${fmtINR(bP2)}</strong> | SL: <strong class="text-rose">-${fmtINR(bSL)}</strong>
+          </div>
+          <div class="pos-box pos-bear">
+            <strong class="text-rose">▼ BEARISH (SHORT) • Win ${s.win}% / Loss ${s.loss}%</strong><br>
+            Entry: <strong>${s.entry}</strong> | SL: <strong class="text-rose">${s.sl}</strong> | T1: <strong>${s.t1}</strong> | T2: <strong>${s.t2}</strong><br>
+            EV: <strong>${s.ev>=0?'+':''}${s.ev}%</strong> (${fmtINR(cap*s.ev/100)})<br>
+            T1: <strong class="text-green">+${fmtINR(sP1)}</strong> | T2: <strong class="text-blue">+${fmtINR(sP2)}</strong> | SL: <strong class="text-rose">-${fmtINR(sSL)}</strong>
+          </div>
+        </div>`;
+      };
+      document.getElementById("mIdxCap").oninput = updIdx; updIdx();
+      document.getElementById("deepModal").classList.add("open");
+    };
+
+    document.getElementById("closeModal").onclick = () => document.getElementById("deepModal").classList.remove("open");
+    document.getElementById("deepModal").onclick = (e) => { if (e.target.id === "deepModal") e.target.classList.remove("open"); };
+
+    document.querySelectorAll("#modeToggle .seg-btn").forEach(b => b.onclick = () => {
+      document.querySelectorAll("#modeToggle .seg-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); state.mode = b.dataset.mode; renderAll();
+    });
+    document.querySelectorAll("#appModeToggle .seg-btn").forEach(b => b.onclick = () => {
+      document.querySelectorAll("#appModeToggle .seg-btn").forEach(x => x.classList.remove("active","trade-active","idx-active"));
+      b.classList.add(b.dataset.app==="trade"?"trade-active":b.dataset.app==="indices"?"idx-active":"active");
+      state.app = b.dataset.app; renderAll();
+    });
+    document.querySelectorAll("#horizonToggle .seg-btn").forEach(b => b.onclick = () => {
+      document.querySelectorAll("#horizonToggle .seg-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); state.horizon = Number(b.dataset.yr); renderAll();
+    });
+    document.querySelectorAll("#catFilter .seg-btn").forEach(b => b.onclick = () => {
+      document.querySelectorAll("#catFilter .seg-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); state.cat = b.dataset.cat; renderAll();
+    });
+    document.getElementById("searchBox").oninput = (e) => { state.search = e.target.value.trim().toLowerCase(); renderAll(); };
+
+    const bi = document.getElementById("budgetInput"), bs = document.getElementById("budgetSlider");
+    bi.oninput = () => { state.budget = Math.max(500, Number(bi.value)||10000); bs.value = Math.min(100000, state.budget); renderAll(); };
+    bs.oninput = () => { state.budget = Number(bs.value); bi.value = state.budget; renderAll(); };
+    document.querySelectorAll(".chip-btn:not(.t-chip):not(.idx-chip)").forEach(b => b.onclick = () => {
+      document.querySelectorAll(".chip-btn:not(.t-chip):not(.idx-chip)").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); state.budget = Number(b.dataset.amt); bi.value = state.budget; bs.value = state.budget; renderAll();
+    });
+    document.getElementById("tradeCapInput").oninput = (e) => { state.tradeCap = Math.max(500, Number(e.target.value)||10000); renderAll(); };
+    document.querySelectorAll("#levToggle .seg-btn").forEach(b => b.onclick = () => {
+      document.querySelectorAll("#levToggle .seg-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); state.lev = Number(b.dataset.lev); renderAll();
+    });
+    document.getElementById("flipAllBtn").onclick = () => { tilesFlipped = !tilesFlipped; renderTrade(); };
+    document.getElementById("idxCapInput").oninput = (e) => { state.idxCap = Math.max(500, Number(e.target.value)||10000); renderAll(); };
+    document.querySelectorAll(".idx-chip").forEach(b => b.onclick = () => {
+      document.querySelectorAll(".idx-chip").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); state.idxCap = Number(b.dataset.iamt); document.getElementById("idxCapInput").value = state.idxCap; renderAll();
+    });
+
+    fetch("sim_data.json").then(r => r.json()).then(d => { SIM_DATA = d; renderAll(); });
+  </script>
+</body>
+</html>
