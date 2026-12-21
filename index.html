@@ -303,7 +303,7 @@
         </div>
         <div>
           <h1>NSE Wealth & Trade Studio</h1>
-          <p>Made by Himanshu Joshi • Real NSE & Global Data (Dec 18, 2026)</p>
+          <p>Made by Himanshu Joshi • Real NSE & Global Data (Dec 21, 2026)</p>
         </div>
       </div>
 
@@ -361,10 +361,10 @@
             <p style="font-size:12px; color:#cbd5e1; margin-top:3px;">Nifty 50, Midcap 100, Nasdaq 100 & Gold ETFs + ICICIBANK, BEL & 3% TARIL.</p>
           </div>
           <div class="kpi-row">
-            <div class="kpi-mini"><div class="kpi-label">Profit Chance</div><div class="kpi-val text-green" id="spotWin">97.7%</div></div>
-            <div class="kpi-mini"><div class="kpi-label">Expected Profit</div><div class="kpi-val text-blue" id="spotProfit">+₹6,126</div></div>
-            <div class="kpi-mini"><div class="kpi-label">Median Value</div><div class="kpi-val" id="spotMedVal">₹15,631</div></div>
-            <div class="kpi-mini"><div class="kpi-label">Loss ≥20% Risk</div><div class="kpi-val text-green" id="spotRisk">0.1%</div></div>
+            <div class="kpi-mini"><div class="kpi-label">Profit Chance</div><div class="kpi-val text-green" id="spotWin">99.5%</div></div>
+            <div class="kpi-mini"><div class="kpi-label">Expected Profit</div><div class="kpi-val text-blue" id="spotProfit">+₹5,440</div></div>
+            <div class="kpi-mini"><div class="kpi-label">Median Value</div><div class="kpi-val" id="spotMedVal">₹15,220</div></div>
+            <div class="kpi-mini"><div class="kpi-label">Loss ≥20% Risk</div><div class="kpi-val text-green" id="spotRisk">0.0%</div></div>
           </div>
           <div style="font-size:11.5px; color:var(--text-secondary);">Gold vs Nifty 3Y correlation = <strong>0.141</strong>, slashing severe drawdown risk.</div>
         </div>
@@ -429,11 +429,11 @@
         </div>
 
         <div class="ios-bento" style="padding:22px; border-color:rgba(56,189,248,0.3);">
-          <span style="font-size:11px; font-weight:700; color:var(--blue);">🌍 DEC 2026 INTRADAY MACRO & FOREIGN CUES</span>
+          <span style="font-size:11px; font-weight:700; color:var(--blue);">🌍 DEC 21, 2026 INTRADAY MACRO & FOREIGN CUES</span>
           <div class="news-box" style="margin-top:8px;">
-            • <strong>RBI Rate Shock:</strong> +50 bps hike to <strong>6.00%</strong>; Q2 FY27 GDP strong at <strong>7.9%</strong>.<br>
-            • <strong>FII Positioning:</strong> Net cash buyers mid-Dec while holding heavy short index futures hedges (India VIX: <strong>13.39</strong>).<br>
-            • <strong>Foreign Markets:</strong> US Fed ~4.0%; S&P 500 (7,219) & Nasdaq (24,491) guiding morning gap cues.
+            • <strong>Dec 21 NSE Session:</strong> Nifty 50 fell <strong>-166 pts to 25,562.55</strong>; Bank Nifty dropped <strong>-1,002.65 pts to 62,906.95</strong>.<br>
+            • <strong>FII / DII Flows:</strong> FIIs net sold <strong>₹9,430 Cr</strong> in cash while DIIs bought <strong>₹7,655 Cr</strong>; PSU Banks fell -4.30%.<br>
+            • <strong>Foreign Markets:</strong> US Fed <strong>4.00%–4.25%</strong>; S&amp;P 500 (<strong>7,337</strong>) &amp; Nasdaq (<strong>24,963</strong>) firm ahead of Dec 23 US PCE data.
           </div>
         </div>
       </section>
@@ -445,7 +445,7 @@
     <!-- Mandatory SEBI Rule & Credit -->
     <div class="sebi-banner">
       <strong>SEBI DISCLAIMER:</strong> I am <strong>not</strong> a SEBI-registered investment advisor, research analyst, or portfolio manager. All data, simulations, backtests, and intraday levels on this website are strictly for <strong>educational and quantitative research purposes only</strong>. Please consult a SEBI-registered financial advisor before investing or trading.<br>
-      <span style="color:#94a3b8; font-size:11px;">Crafted by <strong>Himanshu Joshi</strong> • Real NSE & Global OHLCV Data up to Dec 18, 2026</span>
+      <span style="color:#94a3b8; font-size:11px;">Crafted by <strong>Himanshu Joshi</strong> • Real NSE & Global OHLCV Data up to Dec 21, 2026</span>
     </div>
   </div>
 
@@ -466,63 +466,63 @@
     let tilesFlipped = false;
 
     const INVEST_META = [
-      { sym:"NIFTYBEES", name:"Nippon India ETF Nifty 50 BeES", type:"ETF", sector:"Large-Cap Index", price:294.23, low52:253.44, high52:297.55, sma50:279.31, sma200:273.07, rsi:58.7, vol:12.3, maxDD:-15.2, pe:"20.9x", pb:"3.15x", roe:"~15.0%", de:"Index", verdict:"CORE BUY", vClass:"v-buy",
+      { sym:"NIFTYBEES", name:"Nippon India ETF Nifty 50 BeES", type:"ETF", sector:"Large-Cap Index", price:291.73, low52:251.70, high52:298.99, sma50:279.26, sma200:273.06, rsi:38.2, vol:12.3, maxDD:-15.2, pe:"20.9x", pb:"3.15x", roe:"~15.0%", de:"Index", verdict:"CORE BUY", vClass:"v-buy",
         kidText:"Owns India's top 50 companies in one click. Lowest risk and steadier than single stocks.",
         news:"Nifty 50 trading near 25,728 after RBI's +50 bps rate hike to 6.00% and strong 7.9% Q2 FY27 GDP. FIIs turned net cash buyers mid-Dec.",
         deepNotes:"AUM ~₹75,000 Cr. Nifty 50 P/E at 20.9x is fairly valued vs historical medians. Cleanly above 50 & 200 DMA." },
-      { sym:"MOM100", name:"Motilal Oswal Nifty Midcap 100 ETF", type:"ETF", sector:"Mid-Cap Index", price:67.56, low52:56.77, high52:69.40, sma50:65.22, sma200:65.37, rsi:60.2, vol:17.1, maxDD:-20.9, pe:"28.0x", pb:"4.1x", roe:"~15.5%", de:"Index", verdict:"CORE BUY", vClass:"v-buy",
+      { sym:"MOM100", name:"Motilal Oswal Nifty Midcap 100 ETF", type:"ETF", sector:"Mid-Cap Index", price:67.56, low52:56.15, high52:70.32, sma50:65.22, sma200:65.37, rsi:60.2, vol:17.1, maxDD:-20.9, pe:"28.0x", pb:"4.1x", roe:"~15.5%", de:"Index", verdict:"CORE BUY", vClass:"v-buy",
         kidText:"Buys 100 fast-growing medium-sized Indian companies for just ₹68 per unit.",
         news:"Domestic DII inflows continue supporting mid-cap earnings visibility despite RBI rate tightening.",
         deepNotes:"Strong trend above 50/200 DMA with controlled 17.1% volatility." },
-      { sym:"MON100", name:"Motilal Oswal Nasdaq 100 ETF", type:"ETF", sector:"Global US Tech", price:292.02, low52:217.69, high52:344.70, sma50:301.09, sma200:304.08, rsi:41.4, vol:24.0, maxDD:-26.0, pe:"32.0x", pb:"7.5x", roe:"~28.0%", de:"Index", verdict:"STRONG BUY", vClass:"v-buy",
+      { sym:"MON100", name:"Motilal Oswal Nasdaq 100 ETF", type:"ETF", sector:"Global US Tech", price:290.04, low52:213.01, high52:354.90, sma50:301.05, sma200:304.07, rsi:20.7, vol:24.1, maxDD:-26.0, pe:"32.0x", pb:"7.5x", roe:"~28.0%", de:"Index", verdict:"STRONG BUY", vClass:"v-buy",
         kidText:"Lets you own Apple, Microsoft, Nvidia & Google in ₹ on NSE — currently on sale below its average price!",
-        news:"Cooling US AI rally pulled Nasdaq ~15% off highs while US Fed rates stabilize near 4.0%, creating a pullback entry.",
+        news:"US S&P 500 (7,337) & Nasdaq (24,963) rebounded on Dec 21 led by Alphabet (+4%), Meta & Nvidia ahead of Dec 23 PCE.",
         deepNotes:"RSI 41.4 below 50/200 DMA. Low 0.347 correlation with Nifty 50 adds USD & global tech diversification." },
-      { sym:"GOLDBEES", name:"Nippon India ETF Gold BeES", type:"ETF", sector:"Physical Gold", price:102.39, low52:100.11, high52:146.53, sma50:111.01, sma200:120.79, rsi:37.3, vol:22.8, maxDD:-31.7, pe:"N/A", pb:"N/A", roe:"Commodity", de:"None", verdict:"STRONG HEDGE", vClass:"v-buy",
+      { sym:"GOLDBEES", name:"Nippon India ETF Gold BeES", type:"ETF", sector:"Physical Gold", price:102.40, low52:99.88, high52:148.14, sma50:111.01, sma200:120.79, rsi:49.9, vol:22.8, maxDD:-31.7, pe:"N/A", pb:"N/A", roe:"Commodity", de:"None", verdict:"STRONG HEDGE", vClass:"v-buy",
         kidText:"Digital gold in ₹102 units. Protects your money when stock markets fall, and it's 30% cheaper than its peak!",
         news:"Gold pulled back ~30% from 52W high ₹146.53 on global rate adjustments; central bank demand & rupee hedge remain supportive.",
         deepNotes:"AUM ~₹54,000 Cr. RSI 37.3 near 52W low ₹100.11. Correlation with Nifty is only 0.141." },
-      { sym:"ICICIBANK", name:"ICICI Bank Limited", type:"STOCK", sector:"Private Banking", price:1636.30, low52:1205.90, high52:1685.10, sma50:1527.66, sma200:1389.80, rsi:54.1, vol:20.0, maxDD:-19.0, pe:"20.2x", pb:"3.0x", roe:"16.2%", de:"CAR ~16.6%", verdict:"STRONG BUY", vClass:"v-buy",
+      { sym:"ICICIBANK", name:"ICICI Bank Limited", type:"STOCK", sector:"Private Banking", price:1624.40, low52:1187.60, high52:1685.10, sma50:1532.99, sma200:1390.92, rsi:44.2, vol:20.0, maxDD:-19.0, pe:"20.2x", pb:"3.0x", roe:"16.2%", de:"CAR ~16.6%", verdict:"STRONG BUY", vClass:"v-buy",
         kidText:"One of India's strongest banks. Very steady growth with the highest 3-year win rate among all individual stocks.",
         news:"Favored by institutional brokerages post-RBI 50 bps hike due to superior retail deposit franchise and 16.2% ROE.",
         deepNotes:"Clean uptrend above 50 & 200 DMA. Best risk-adjusted banking compounder." },
-      { sym:"M&M", name:"Mahindra & Mahindra Ltd", type:"STOCK", sector:"Auto / SUV / EV", price:3462.00, low52:2751.20, high52:3802.40, sma50:3196.08, sma200:3173.80, rsi:57.5, vol:29.2, maxDD:-27.6, pe:"21.4x", pb:"4.4x", roe:"20.3%", de:"0.02", verdict:"BUY (GARP)", vClass:"v-buy",
+      { sym:"M&M", name:"Mahindra & Mahindra Ltd", type:"STOCK", sector:"Auto / SUV / EV", price:3484.60, low52:2744.30, high52:3839.90, sma50:3209.77, sma200:3173.77, rsi:58.1, vol:29.2, maxDD:-27.6, pe:"21.4x", pb:"4.4x", roe:"20.3%", de:"0.02", verdict:"BUY (GARP)", vClass:"v-buy",
         kidText:"Makes India's top SUVs & tractors with almost zero debt. Note: 1 share costs ₹3,462.",
         news:"Strong SUV & tractor demand heading into 2027; trading cleanly above 50 & 200 DMA.",
         deepNotes:"Growth at a Reasonable Price (21.4x P/E for 20.3% ROE and 0.02 D/E)." },
-      { sym:"BEL", name:"Bharat Electronics Ltd", type:"STOCK", sector:"Defence Electronics", price:419.20, low52:362.00, high52:468.45, sma50:395.43, sma200:411.92, rsi:57.4, vol:32.1, maxDD:-27.1, pe:"47.9x", pb:"11.7x", roe:"27.5%", de:"0.00", verdict:"BUY", vClass:"v-tactical",
+      { sym:"BEL", name:"Bharat Electronics Ltd", type:"STOCK", sector:"Defence Electronics", price:426.15, low52:354.55, high52:473.45, sma50:396.39, sma200:411.86, rsi:55.8, vol:32.1, maxDD:-27.1, pe:"47.9x", pb:"11.7x", roe:"27.5%", de:"0.00", verdict:"BUY", vClass:"v-tactical",
         kidText:"Builds radar & defence tech for India's armed forces with ZERO debt. Great long-term compounding.",
         news:"Supported by India's indigenous defence manufacturing push and multi-year order backlog.",
         deepNotes:"Zero debt, 27.5% ROE, huge order visibility. Size at ~12%–17% inside a portfolio." },
-      { sym:"JUNIORBEES", name:"Nippon India ETF Nifty Next 50", type:"ETF", sector:"Next-50 Bluechips", price:790.74, low52:651.90, high52:809.00, sma50:769.20, sma200:762.99, rsi:54.1, vol:17.0, maxDD:-25.9, pe:"24.5x", pb:"3.8x", roe:"~14.5%", de:"Index", verdict:"BUY", vClass:"v-buy",
+      { sym:"JUNIORBEES", name:"Nippon India ETF Nifty Next 50", type:"ETF", sector:"Next-50 Bluechips", price:781.66, low52:632.34, high52:823.97, sma50:769.02, sma200:762.95, rsi:35.7, vol:16.9, maxDD:-25.9, pe:"24.5x", pb:"3.8x", roe:"~14.5%", de:"Index", verdict:"BUY", vClass:"v-buy",
         kidText:"Owns companies ranked #51 to #100 in India — the future Nifty 50 giants.",
         news:"Nifty Next 50 remains a high-beta domestic growth proxy; reacting moderately to RBI rate tightening.",
         deepNotes:"Healthy trend above 50/200 DMA with moderate 17% volatility." },
-      { sym:"PSUBNKBEES", name:"Nippon India ETF PSU Bank BeES", type:"ETF", sector:"PSU Banking", price:106.34, low52:87.46, high52:110.28, sma50:99.74, sma200:96.03, rsi:54.4, vol:25.2, maxDD:-30.1, pe:"9.5x", pb:"1.4x", roe:"~16.0%", de:"Index", verdict:"TACTICAL BUY", vClass:"v-tactical",
+      { sym:"PSUBNKBEES", name:"Nippon India ETF PSU Bank BeES", type:"ETF", sector:"PSU Banking", price:102.22, low52:86.70, high52:112.25, sma50:99.66, sma200:96.01, rsi:34.5, vol:25.2, maxDD:-30.1, pe:"9.5x", pb:"1.4x", roe:"~16.0%", de:"Index", verdict:"TACTICAL BUY", vClass:"v-tactical",
         kidText:"Tracks government banks (SBI, BoB, etc.). Cheap valuation, though more bumpy than Nifty 50.",
-        news:"PSU banks up +15.9% over 1Y; watch NIM sensitivity following RBI's 50 bps repo rate hike.",
+        news:"Nifty PSU Bank fell -4.30% on Dec 21 amid reports of parliamentary committee review on FDI limit hike.",
         deepNotes:"Trading above 50/200 DMA. Attractive ~9.5x P/E value play." },
-      { sym:"PHARMABEES", name:"Nippon India Nifty Pharma ETF", type:"ETF", sector:"Healthcare / Pharma", price:32.64, low52:22.08, high52:32.64, sma50:28.90, sma200:26.32, rsi:83.8, vol:14.9, maxDD:-16.9, pe:"34.0x", pb:"4.6x", roe:"~15.5%", de:"Index", verdict:"WAIT FOR DIP", vClass:"v-wait",
+      { sym:"PHARMABEES", name:"Nippon India Nifty Pharma ETF", type:"ETF", sector:"Healthcare / Pharma", price:32.07, low52:21.69, high52:33.02, sma50:28.99, sma200:26.37, rsi:73.7, vol:15.0, maxDD:-16.9, pe:"34.0x", pb:"4.6x", roe:"~15.5%", de:"Index", verdict:"WAIT FOR DIP", vClass:"v-wait",
         kidText:"Great medicine companies ETF, BUT it just shot up fast (RSI 83.8) — wait for a small dip!",
-        news:"Pharma rallied sharply in mid-Dec 2026 on easing US tariff fears following India-US trade progress.",
+        news:"Pharma cooled -1.58% on Dec 21 profit-taking after hitting 52W highs; long-term 3Y trend remains strong.",
         deepNotes:"Highest Sharpe (1.23), but RSI is 83.8 at 52W High. Stagger entry toward ₹29–₹30." },
-      { sym:"TARIL", name:"Transformers & Rectifiers (India)", type:"STOCK", sector:"Power CapGoods", price:282.90, low52:229.58, high52:358.95, sma50:303.20, sma200:304.54, rsi:37.2, vol:56.2, maxDD:-62.9, pe:"30.0x", pb:"5.1x", roe:"18.0%", de:"0.08–0.30", verdict:"SATELLITE ≤14%", vClass:"v-wait",
+      { sym:"TARIL", name:"Transformers & Rectifiers (India)", type:"STOCK", sector:"Power CapGoods", price:280.30, low52:224.05, high52:372.00, sma50:303.02, sma200:304.46, rsi:22.9, vol:56.2, maxDD:-62.9, pe:"30.0x", pb:"5.1x", roe:"18.0%", de:"0.08–0.30", verdict:"SATELLITE ≤14%", vClass:"v-wait",
         kidText:"Huge ₹7,237 Cr order book, but its price swings wildly! Only put a small slice (3%–14%), never all your money.",
         news:"Q2 FY27 PAT jumped +338% YoY with record ₹7,237 Cr order book; watch ~22% promoter pledge & World Bank sanctions overhang.",
         deepNotes:"56.2% real 3Y vol creates geometric drag. Q1 FY28 backward integration (+200–300 bps margin) is key catalyst." },
-      { sym:"HDFCBANK", name:"HDFC Bank Limited", type:"STOCK", sector:"Private Banking", price:876.45, low52:680.20, high52:1001.60, sma50:787.60, sma200:773.51, rsi:66.3, vol:21.2, maxDD:-32.8, pe:"16.8x", pb:"2.2x", roe:"13.5%", de:"Bank", verdict:"HOLD / VALUE", vClass:"v-tactical",
+      { sym:"HDFCBANK", name:"HDFC Bank Limited", type:"STOCK", sector:"Private Banking", price:868.45, low52:669.20, high52:1006.40, sma50:790.91, sma200:773.31, rsi:50.3, vol:21.2, maxDD:-32.8, pe:"16.8x", pb:"2.2x", roe:"13.5%", de:"Bank", verdict:"HOLD / VALUE", vClass:"v-tactical",
         kidText:"India's biggest private bank at a cheap price, though ICICI Bank has outperformed it with higher ROE.",
         news:"Appointed 3 independent directors, revised deposit rates mid-Dec, and named Jefferies' top 2027 pick.",
         deepNotes:"Cheap 16.8x P/E & 2.2x P/B, rebounding above 50/200 DMA." },
-      { sym:"CGPOWER", name:"CG Power & Industrial Solutions", type:"STOCK", sector:"Power & Semicon", price:802.00, low52:530.65, high52:976.50, sma50:817.69, sma200:839.49, rsi:48.1, vol:35.7, maxDD:-38.2, pe:"85.0x+", pb:"20x+", roe:"~26%", de:"Low", verdict:"AVOID (EXPENSIVE)", vClass:"v-avoid",
+      { sym:"CGPOWER", name:"CG Power & Industrial Solutions", type:"STOCK", sector:"Power & Semicon", price:803.30, low52:525.50, high52:980.90, sma50:815.87, sma200:839.94, rsi:42.5, vol:35.8, maxDD:-38.2, pe:"85.0x+", pb:"20x+", roe:"~26%", de:"Low", verdict:"AVOID (EXPENSIVE)", vClass:"v-avoid",
         kidText:"Strong company, but the stock price is already very expensive (85x earnings), leaving little margin for error.",
         news:"Semiconductor & power capex optimism largely priced in at >85x P/E.",
         deepNotes:"Below 50/200 DMA. High valuation limits forward return vs risk." },
-      { sym:"ITBEES", name:"Nippon India ETF Nifty IT", type:"ETF", sector:"IT Services", price:36.33, low52:28.63, high52:43.29, sma50:35.71, sma200:33.38, rsi:47.6, vol:22.4, maxDD:-42.1, pe:"23.0x", pb:"6.0x", roe:"~28%", de:"Index", verdict:"UNDERWEIGHT", vClass:"v-avoid",
+      { sym:"ITBEES", name:"Nippon India ETF Nifty IT", type:"ETF", sector:"IT Services", price:36.40, low52:28.55, high52:44.27, sma50:35.72, sma200:33.38, rsi:45.5, vol:22.4, maxDD:-42.1, pe:"23.0x", pb:"6.0x", roe:"~28%", de:"Index", verdict:"UNDERWEIGHT", vClass:"v-avoid",
         kidText:"Indian IT stocks have struggled over the last 3 years (-1.4%/yr). Nasdaq 100 (MON100) has performed much better.",
         news:"Global IT discretionary spending remains cautious ahead of Q3 FY27 earnings.",
         deepNotes:"Weak 3Y trend and higher sector drawdown risk." },
-      { sym:"SILVERBEES", name:"Nippon India Silver ETF", type:"ETF", sector:"Physical Silver", price:140.22, low52:138.40, high52:351.91, sma50:167.86, sma200:212.33, rsi:35.1, vol:41.5, maxDD:-60.7, pe:"N/A", pb:"N/A", roe:"Commodity", de:"None", verdict:"AVOID (HIGH VOL)", vClass:"v-avoid",
+      { sym:"SILVERBEES", name:"Nippon India Silver ETF", type:"ETF", sector:"Physical Silver", price:140.89, low52:137.60, high52:360.00, sma50:167.87, sma200:212.34, rsi:44.7, vol:41.6, maxDD:-60.7, pe:"N/A", pb:"N/A", roe:"Commodity", de:"None", verdict:"AVOID (HIGH VOL)", vClass:"v-avoid",
         kidText:"Crashed -60% from its peak! Gold ETF is much safer for protecting your money.",
         news:"Severe 2026 commodity correction wiped >60% off Silver's 52W peak.",
         deepNotes:"41.5% volatility makes GOLDBEES strictly superior as a portfolio hedge." }
@@ -538,47 +538,47 @@
     ];
 
     const TRADE_TOP10 = [
-      { sym:"BAJAJFINSV", name:"Bajaj Finserv Ltd", price:1860.10, bias:"LONG", pattern:"EMA20 Pullback Bounce", atrPct:2.37, rsi:53.1,
-        entry:1860.10, sl:1831.43, t1:1899.80, t2:1924.07, s1:1842.67, r1:1869.27, win:53.8, t2Prob:5.7, ev:0.266, avgW:1.29, avgL:-0.93, volCr:180,
-        news:"Bajaj Finance allotted ₹1,823.84 Cr NCDs at 8.70% p.a. mid-Dec 2026; steady accumulation near ₹1,850–1,870." },
-      { sym:"M&M", name:"Mahindra & Mahindra Ltd", price:3462.00, bias:"LONG", pattern:"Bullish Momentum Breakout", atrPct:2.39, rsi:57.5,
-        entry:3462.00, sl:3408.16, t1:3536.55, t2:3582.11, s1:3432.17, r1:3525.47, win:49.9, t2Prob:5.7, ev:0.245, avgW:1.38, avgL:-0.89, volCr:749,
-        news:"Strong SUV & tractor demand heading into 2027; clean breakout above 50 & 200 DMA (₹749 Cr/day volume)." },
-      { sym:"ADANIENT", name:"Adani Enterprises Ltd", price:2385.80, bias:"SHORT", pattern:"Breakdown / Oversold Fade", atrPct:2.50, rsi:22.8,
-        entry:2385.80, sl:2424.56, t1:2332.13, t2:2299.34, s1:2383.33, r1:2424.83, win:57.4, t2Prob:2.8, ev:0.176, avgW:1.17, avgL:-1.16, volCr:323,
-        news:"Public NCDs (9.25% yield) listed on NSE Dec 16, 2026; equity under short-term selling pressure (RSI 22.8)." },
-      { sym:"HDFCBANK", name:"HDFC Bank Ltd", price:876.45, bias:"LONG", pattern:"Bullish Momentum Breakout", atrPct:1.84, rsi:66.3,
-        entry:876.45, sl:865.96, t1:890.97, t2:899.84, s1:864.32, r1:884.37, win:55.6, t2Prob:2.8, ev:0.180, avgW:0.91, avgL:-0.73, volCr:2149,
-        news:"Appointed 3 independent directors, revised deposit rates mid-Dec, and named Jefferies' top 2027 pick." },
-      { sym:"WIPRO", name:"Wipro Ltd", price:186.80, bias:"SHORT", pattern:"Breakdown / Oversold Fade", atrPct:2.76, rsi:41.9,
-        entry:186.80, sl:190.15, t1:182.17, t2:179.33, s1:184.23, r1:190.67, win:53.4, t2Prob:2.8, ev:0.159, avgW:1.16, avgL:-0.98, volCr:158,
-        news:"IT sector facing global discretionary spend caution ahead of Q3 FY27 earnings." },
-      { sym:"ULTRACEMCO", name:"UltraTech Cement Ltd", price:12119.00, bias:"SHORT", pattern:"Bearish Lower-High Trend", atrPct:2.10, rsi:49.3,
-        entry:12119.00, sl:12284.56, t1:11889.76, t2:11749.66, s1:11933.33, r1:12133.33, win:52.3, t2Prob:0.9, ev:0.182, avgW:1.15, avgL:-0.88, volCr:297,
-        news:"Announced ₹13,779 Cr capex plan in mid-Dec 2026 to scale capacity to 272.9 MTPA; consolidating near ₹12,133." },
-      { sym:"INFY", name:"Infosys Ltd", price:1098.90, bias:"SHORT", pattern:"Breakdown / Oversold Fade", atrPct:3.06, rsi:39.7,
-        entry:1098.90, sl:1120.77, t1:1068.62, t2:1050.12, s1:1086.57, r1:1110.67, win:51.2, t2Prob:0.9, ev:0.149, avgW:1.30, avgL:-1.06, volCr:1234,
-        news:"Faced ~2–2.8% mid-Dec selling pressure tracking Nifty IT weakness." },
-      { sym:"EICHERMOT", name:"Eicher Motors Ltd", price:8411.00, bias:"LONG", pattern:"Bullish Momentum Breakout", atrPct:2.03, rsi:66.3,
-        entry:8411.00, sl:8299.97, t1:8564.74, t2:8658.69, s1:8277.00, r1:8420.00, win:51.9, t2Prob:2.8, ev:0.177, avgW:1.16, avgL:-0.88, volCr:292,
-        news:"Featured among Dec 2026 Nifty gainers on strong Royal Enfield demand." },
-      { sym:"INDUSINDBK", name:"IndusInd Bank Ltd", price:1015.45, bias:"LONG", pattern:"Bullish Momentum Breakout", atrPct:2.74, rsi:65.1,
-        entry:1015.45, sl:997.38, t1:1040.47, t2:1055.76, s1:969.65, r1:995.25, win:51.5, t2Prob:2.8, ev:0.136, avgW:1.34, avgL:-1.15, volCr:406,
-        news:"Highlighted on institutional brokerage focus lists (CLSA) for CV cycle recovery." },
-      { sym:"CIPLA", name:"Cipla Ltd", price:1589.50, bias:"LONG", pattern:"Bullish Momentum Breakout", atrPct:2.15, rsi:78.4,
-        entry:1589.50, sl:1567.29, t1:1620.25, t2:1639.04, s1:1505.20, r1:1533.80, win:48.9, t2Prob:3.8, ev:0.158, avgW:1.09, avgL:-0.73, volCr:464,
-        news:"Surged >4% on Dec 18, 2026 to hit a fresh 52-week high on easing US tariff fears." }
+      { sym:"ADANIENT", name:"Adani Enterprises Ltd", price:2265.80, bias:"SHORT", pattern:"Breakdown / Oversold Fade", atrPct:3.04, rsi:3.4,
+        entry:2265.80, sl:2310.57, t1:2203.81, t2:2165.92, s1:2187.90, r1:2325.80, win:64.0, t2Prob:4.8, ev:0.463, avgW:1.38, avgL:-1.16, volCr:17661,
+        news:"Dropped >5% on Dec 21 following large block deals (₹17,661 Cr volume); oversold RSI 3.4." },
+      { sym:"ONGC", name:"Oil & Natural Gas Corp", price:216.87, bias:"SHORT", pattern:"Breakdown / Oversold Fade", atrPct:1.44, rsi:37.5,
+        entry:216.87, sl:218.90, t1:214.06, t2:212.34, s1:215.93, r1:217.83, win:56.0, t2Prob:8.8, ev:0.311, avgW:1.05, avgL:-0.62, volCr:155,
+        news:"Energy & upstream PSU tracking crude and broader market weakness on Dec 21." },
+      { sym:"ADANIPORTS", name:"Adani Ports & SEZ", price:1816.20, bias:"SHORT", pattern:"Breakdown / Oversold Fade", atrPct:2.02, rsi:35.3,
+        entry:1816.20, sl:1840.05, t1:1783.18, t2:1763.00, s1:1795.57, r1:1848.27, win:52.0, t2Prob:8.0, ev:0.287, avgW:1.26, avgL:-0.77, volCr:287,
+        news:"Faced Dec 21 broad-market selling pressure below 20DMA; high intraday ATR 2.02%." },
+      { sym:"SHRIRAMFIN", name:"Shriram Finance Ltd", price:883.90, bias:"SHORT", pattern:"Breakdown / Oversold Fade", atrPct:2.67, rsi:33.7,
+        entry:883.90, sl:899.24, t1:862.66, t2:849.68, s1:876.00, r1:893.80, win:57.6, t2Prob:4.0, ev:0.284, avgW:1.39, avgL:-1.22, volCr:856,
+        news:"NBFC counter under short-term Dec 21 selling pressure (2.67% ATR); watch S1 ₹876." },
+      { sym:"TATASTEEL", name:"Tata Steel Ltd", price:160.91, bias:"SHORT", pattern:"Breakdown / Oversold Fade", atrPct:1.77, rsi:44.0,
+        entry:160.91, sl:162.76, t1:158.35, t2:156.78, s1:159.56, r1:162.91, win:56.8, t2Prob:5.6, ev:0.271, avgW:1.21, avgL:-0.96, volCr:244,
+        news:"Nifty Metal index slipped -1.65% on Dec 21; bearish intraday momentum below R1 ₹162.91." },
+      { sym:"COALINDIA", name:"Coal India Ltd", price:386.90, bias:"SHORT", pattern:"Breakdown / Oversold Fade", atrPct:1.38, rsi:39.6,
+        entry:386.90, sl:390.37, t1:382.09, t2:379.16, s1:385.08, r1:389.13, win:53.6, t2Prob:10.4, ev:0.257, avgW:1.07, avgL:-0.69, volCr:116,
+        news:"Tracking Dec 21 PSU/commodities pullback; tight 1.38% ATR intraday range." },
+      { sym:"TECHM", name:"Tech Mahindra Ltd", price:952.50, bias:"LONG", pattern:"EMA20 Pullback Bounce", atrPct:2.93, rsi:56.8,
+        entry:952.50, sl:934.36, t1:977.62, t2:992.97, s1:943.43, r1:963.13, win:44.8, t2Prob:4.8, ev:0.230, avgW:1.72, avgL:-0.98, volCr:287,
+        news:"Nifty IT outperformed (+0.15%) on Dec 21; holding above 20DMA with RSI 56.8." },
+      { sym:"BAJFINANCE", name:"Bajaj Finance Ltd", price:1085.00, bias:"LONG", pattern:"Bullish Momentum Breakout", atrPct:2.47, rsi:49.7,
+        entry:1085.00, sl:1067.58, t1:1109.12, t2:1123.86, s1:1074.77, r1:1093.87, win:50.4, t2Prob:5.6, ev:0.224, avgW:1.54, avgL:-1.11, volCr:449,
+        news:"Resilient private NBFC setup holding near ₹1,085 support with ₹449 Cr daily turnover." },
+      { sym:"BHARTIARTL", name:"Bharti Airtel Ltd", price:2016.90, bias:"SHORT", pattern:"Breakdown / Oversold Fade", atrPct:2.01, rsi:31.8,
+        entry:2016.90, sl:2043.25, t1:1980.41, t2:1958.12, s1:1997.93, r1:2028.93, win:56.8, t2Prob:3.2, ev:0.210, avgW:1.04, avgL:-0.88, volCr:1120,
+        news:"Telecom major consolidating near S1 ₹1,997.93 on ₹1,120 Cr Dec 21 turnover." },
+      { sym:"KOTAKBANK", name:"Kotak Mahindra Bank", price:522.00, bias:"LONG", pattern:"EMA20 Pullback Bounce", atrPct:2.07, rsi:51.9,
+        entry:522.00, sl:514.98, t1:531.72, t2:537.67, s1:518.03, r1:525.48, win:52.8, t2Prob:6.4, ev:0.189, avgW:1.13, avgL:-0.87, volCr:735,
+        news:"Relative strength among private banks on Dec 21 while PSU banks fell -4.30%." }
     ];
 
     const INDEX_NEWS = {
-      "NIFTY 50": "Consolidating near 25,728 after RBI's +50 bps hike to 6.00% & 7.9% GDP. FIIs net cash buyers mid-Dec while hedging futures.",
-      "NIFTY NEXT 50": "High-beta domestic growth proxy; sharper intraday swings around RBI liquidity cues.",
-      "BANK NIFTY": "Sensitive to RBI's 50 bps repo rate hike & NIM outlook; strong intraday liquidity around 63,900.",
-      "NIFTY PHARMA": "Surged Dec 18, 2026 as US tariff fears eased following India-US trade progress.",
-      "NIFTY AUTO": "Supported by SUV/2W demand and festive/year-end auto dispatches.",
-      "NIFTY IT": "Underperforming broader market on cautious US enterprise tech spending; Bearish intraday tilt.",
-      "S&P 500 (US)": "US Fed rates near 4.0% with resilient corporate earnings; sets overnight global risk tone.",
-      "NASDAQ (US)": "Cooling AI rally created sharp intraday swings around 24,490."
+      "NIFTY 50": "Fell -166 pts (-0.65%) on Dec 21 to 25,562.55; FIIs sold ₹9,430 Cr while DIIs bought ₹7,655 Cr.",
+      "NIFTY NEXT 50": "High-beta domestic proxy dropped with Midcap/Smallcap breadth negative on Dec 21.",
+      "BANK NIFTY": "Plunged -1,002.65 pts (-1.57%) to 62,906.95 as PSU Banks tumbled -4.30% on FDI committee delay.",
+      "NIFTY PHARMA": "Cooled -1.58% on Dec 21 profit-booking in Dr. Reddy's (-4.24%) and Cipla (-4.02%).",
+      "NIFTY AUTO": "Consolidating around 28,242 on Dec 21; watching year-end retail dispatch trends.",
+      "NIFTY IT": "Outperformed broader market (+0.15%) on Dec 21 supported by US tech rebound.",
+      "S&P 500 (US)": "Up +0.4% to +0.7% near 7,337 on Dec 21 ahead of Wednesday's Dec 23 US PCE inflation print.",
+      "NASDAQ (US)": "Up near 24,963 led by Alphabet (+4%), Meta & Nvidia while semiconductors lagged."
     };
 
     let state = { mode:"simple", app:"invest", horizon:3, budget:10000, cat:"ALL", search:"", tradeCap:10000, lev:1, idxCap:10000 };
